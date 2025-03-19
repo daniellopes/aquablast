@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center py-20 px-6 overflow-hidden">
+    <section id='hero' className="relative min-h-screen flex items-center justify-center py-20 px-6 overflow-hidden">
       {/* Background Image with Overlay */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
