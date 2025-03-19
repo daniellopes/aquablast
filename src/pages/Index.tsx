@@ -44,8 +44,8 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
-        <ProductsSection />
         <AboutSection />
+        <ProductsSection />
         <ServicesSection />
         <ContactSection />
       </main>
