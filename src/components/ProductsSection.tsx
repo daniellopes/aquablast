@@ -36,21 +36,21 @@ const ProductsSection = () => {
       id: 1,
       name: "Jateadora Automática AQ-5000",
       description: "Sistema automático de jateamento para peças automotivas com tecnologia avançada de precisão e controle digital.",
-      image: "https://www.aquablast.com.br/imagens/jateamento-de-fachada-6.jpg",
+      image: "https://images.unsplash.com/photo-1533027904592-d9a340d1f9b9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       features: ["Ciclo automático", "Painel digital", "Cabine pressurizada", "Baixo consumo"]
     },
     {
       id: 2,
       name: "Cabine de Jateamento AQ-3000",
-      description: "Cabine de jateamento com sistema de filtragem e recuperação de abrasivos, ideal para oficinas e pequenas indústrias.",
-      image: "https://www.aquablast.com.br/imagens/jateamento-hidrojato-3.jpg",
+      description: "Cabine de jateamento com sistema de filtragem e recuperação de abrasivos, ideal para oficinas e pequinas indústrias.",
+      image: "https://images.unsplash.com/photo-1581094487416-8bbe0a1ae845?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       features: ["Iluminação LED interna", "Sistema de filtragem", "Recuperação de abrasivos", "Luvas de alta durabilidade"]
     },
     {
       id: 3,
       name: "Sistema Portátil AQ-1000",
       description: "Equipamento compacto e portátil para jateamento em qualquer localidade, com alta eficiência e facilidade de transporte.",
-      image: "https://www.aquablast.com.br/imagens/aquablast-cabine-jateamento-1.jpg",
+      image: "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       features: ["Compacto e leve", "Fácil transporte", "Controle de pressão", "Múltiplos bicos"]
     }
   ];
