@@ -4,44 +4,45 @@ import { Phone, Mail, MapPin, Send } from 'lucide-react';
 import { cn } from "@/lib/utils";
 
 const ContactSection = () => {
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-    company: ''
-  });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [nome, setNome] = useState("")
+  const [email, setEmail] = useState("")
+  const [mensagem, setMensagem] = useState("")
+  const [telefone, setTelefone] = useState("")
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormState(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const fetchData = (e) => {
+    e.preventDefault()
     setIsSubmitting(true);
-    
+
     // Simulate form submission
+    fetch("http://localhost:5000/send-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: email,
+        subject: `Mensagem de ${nome},`,
+        text: `${mensagem}\n\n telefone: ${telefone} `,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => console.log(data))
+      .catch((err) => console.error(err));
+
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
-      
       // Reset form after showing success message
       setTimeout(() => {
         setSubmitted(false);
-        setFormState({
-          name: '',
-          email: '',
-          phone: '',
-          message: '',
-          company: ''
-        });
+        setEmail("")
+        setMensagem("")
+        setNome("")
+        setTelefone("")
       }, 5000);
     }, 1500);
-  };
+
+  }
 
   const contactInfo = [
     {
@@ -69,7 +70,7 @@ const ContactSection = () => {
       {/* Background Decorations */}
       <div className="absolute top-0 left-0 w-64 h-64 bg-blue-50 rounded-full opacity-70 blur-3xl transform -translate-x-1/2 -translate-y-1/2"></div>
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-blue-50 rounded-full opacity-70 blur-3xl transform translate-x-1/3 translate-y-1/3"></div>
-      
+
       <div className="container mx-auto relative z-10">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <span className="inline-block px-3 py-1 mb-4 text-sm bg-blue-50 text-primary font-medium rounded-full">
@@ -93,8 +94,8 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-1">{item.title}</h3>
-                  <a 
-                    href={item.link} 
+                  <a
+                    href={item.link}
                     className="text-gray-600 hover:text-primary transition-colors duration-200"
                     target={item.title === "Endereço" ? "_blank" : undefined}
                     rel={item.title === "Endereço" ? "noopener noreferrer" : undefined}
@@ -108,13 +109,13 @@ const ContactSection = () => {
             {/* Map Preview */}
             <div className="mt-8">
               <div className="aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden">
-                <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1022761337797!2d-46.6335811!3d-23.5505199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59a9baa1b915%3A0xf36ea5aa7f8ff228!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1656000000000!5m2!1spt-BR!2sbr" 
-                  width="100%" 
-                  height="100%" 
-                  style={{ border: 0 }} 
-                  allowFullScreen 
-                  loading="lazy" 
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1022761337797!2d-46.6335811!3d-23.5505199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59a9baa1b915%3A0xf36ea5aa7f8ff228!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1656000000000!5m2!1spt-BR!2sbr"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Localização Aquablast"
                 />
@@ -126,7 +127,7 @@ const ContactSection = () => {
           <div className="lg:col-span-3">
             <div className="bg-white shadow-lg rounded-2xl p-8 border border-gray-100">
               <h3 className="text-xl font-semibold mb-6 text-gray-900">Envie sua mensagem</h3>
-              
+
               {submitted ? (
                 <div className="bg-green-50 border border-green-100 rounded-xl p-6 text-center">
                   <div className="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-full mb-4">
@@ -138,8 +139,8 @@ const ContactSection = () => {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <form onSubmit={fetchData} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
                         Nome completo *
@@ -148,29 +149,15 @@ const ContactSection = () => {
                         type="text"
                         id="name"
                         name="name"
-                        value={formState.name}
-                        onChange={handleChange}
+                        value={nome}
+                        onChange={(e) => setNome(e.target.value)}
                         required
                         className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-200"
                         placeholder="Seu nome"
                       />
                     </div>
-                    <div>
-                      <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-1">
-                        Empresa
-                      </label>
-                      <input
-                        type="text"
-                        id="company"
-                        name="company"
-                        value={formState.company}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-200"
-                        placeholder="Nome da empresa"
-                      />
-                    </div>
                   </div>
-                  
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
@@ -180,8 +167,8 @@ const ContactSection = () => {
                         type="email"
                         id="email"
                         name="email"
-                        value={formState.email}
-                        onChange={handleChange}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         required
                         className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-200"
                         placeholder="seu@email.com"
@@ -195,15 +182,15 @@ const ContactSection = () => {
                         type="tel"
                         id="phone"
                         name="phone"
-                        value={formState.phone}
-                        onChange={handleChange}
+                        value={telefone}
+                        onChange={(e) => setTelefone(e.target.value)}
                         required
                         className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-200"
                         placeholder="(00) 00000-0000"
                       />
                     </div>
                   </div>
-                  
+
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
                       Mensagem *
@@ -211,15 +198,15 @@ const ContactSection = () => {
                     <textarea
                       id="message"
                       name="message"
-                      value={formState.message}
-                      onChange={handleChange}
+                      value={mensagem}
+                      onChange={(e) => setMensagem(e.target.value)}
                       required
                       rows={5}
                       className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-200"
                       placeholder="Como podemos ajudar?"
                     ></textarea>
                   </div>
-                  
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -251,16 +238,16 @@ const ContactSection = () => {
 
 // Helper components
 const Check = ({ size, className }: { size: number, className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className={className}
   >
     <polyline points="20 6 9 17 4 12"></polyline>
@@ -268,16 +255,16 @@ const Check = ({ size, className }: { size: number, className?: string }) => (
 );
 
 const Loader = ({ size, className }: { size: number, className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className={className}
   >
     <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>

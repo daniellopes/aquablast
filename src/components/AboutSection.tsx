@@ -58,7 +58,7 @@ const AboutSection = () => {
                   "Mais de 15 anos de experiência em soluções de jateamento para o setor automotivo"
                 </p>
               </div>
-              <div className="absolute -top-8 -left-8 h-24 w-24 bg-accent rounded-full z-[-1]"></div>
+              <div className="absolute -top-8 -left-8 h-24 w-24 bg-primary rounded-full z-[1]"></div>
             </div>
           </div>
           
