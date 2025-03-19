@@ -36,21 +36,21 @@ const ProductsSection = () => {
       id: 1,
       name: "Jateadora Automática AQ-5000",
       description: "Sistema automático de jateamento para peças automotivas com tecnologia avançada de precisão e controle digital.",
-      image: "https://i.ytimg.com/vi/kn6I5vP-8OI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD_dRm-VTQXzHBBQISXkJ2zZJR6vg",
+      image: "JateadoraAutomática.jpg",
       features: ["Ciclo automático", "Painel digital", "Cabine pressurizada", "Baixo consumo"]
     },
     {
       id: 2,
       name: "Cabine de Jateamento AQ-3000",
       description: "Cabine de jateamento com sistema de filtragem e recuperação de abrasivos, ideal para oficinas e pequinas indústrias.",
-      image: "https://www.manutencaoesuprimentos.com.br/wp-content/uploads/2018/05/pistola-para-jateamento-jato-de-areia-14407-MLB3962748979_032013-F-1.jpg",
+      image: "CabinedeJateamento.jpg",
       features: ["Iluminação LED interna", "Sistema de filtragem", "Recuperação de abrasivos", "Luvas de alta durabilidade"]
     },
     {
       id: 3,
       name: "Sistema Portátil AQ-1000",
       description: "Equipamento compacto e portátil para jateamento em qualquer localidade, com alta eficiência e facilidade de transporte.",
-      image: "https://ae01.alicdn.com/kf/He6a0e15b20ee4ff4bd004704c648cff5n.jpg",
+      image: "SistemaPortátil.png",
       features: ["Compacto e leve", "Fácil transporte", "Controle de pressão", "Múltiplos bicos"]
     }
   ];

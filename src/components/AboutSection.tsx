@@ -48,7 +48,7 @@ const AboutSection = () => {
             <div className="relative">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden">
                 <img 
-                  src="https://images.unsplash.com/photo-1626813566183-77bd90a586a2?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                  src="fábrica.png" 
                   alt="Fábrica Aquablast" 
                   className="w-full h-full object-cover"
                 />
