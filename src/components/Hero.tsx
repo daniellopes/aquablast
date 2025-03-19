@@ -9,7 +9,7 @@ const Hero = () => {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
-          backgroundImage: 'url("https://images.unsplash.com/photo-1626813566183-77bd90a586a2?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")', 
+          backgroundImage: 'url("https://images.unsplash.com/photo-1581244277943-fe4a9c777189?q=80&w=2831&auto=format&fit=crop&ixlib=rb-4.0.3")', 
           backgroundPosition: 'center 30%'
         }}
       >

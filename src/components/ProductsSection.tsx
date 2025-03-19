@@ -36,21 +36,21 @@ const ProductsSection = () => {
       id: 1,
       name: "Jateadora Automática AQ-5000",
       description: "Sistema automático de jateamento para peças automotivas com tecnologia avançada de precisão e controle digital.",
-      image: "https://images.unsplash.com/photo-1533027904592-d9a340d1f9b9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.0.3",
       features: ["Ciclo automático", "Painel digital", "Cabine pressurizada", "Baixo consumo"]
     },
     {
       id: 2,
       name: "Cabine de Jateamento AQ-3000",
       description: "Cabine de jateamento com sistema de filtragem e recuperação de abrasivos, ideal para oficinas e pequinas indústrias.",
-      image: "https://images.unsplash.com/photo-1581094487416-8bbe0a1ae845?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3",
       features: ["Iluminação LED interna", "Sistema de filtragem", "Recuperação de abrasivos", "Luvas de alta durabilidade"]
     },
     {
       id: 3,
       name: "Sistema Portátil AQ-1000",
       description: "Equipamento compacto e portátil para jateamento em qualquer localidade, com alta eficiência e facilidade de transporte.",
-      image: "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      image: "https://images.unsplash.com/photo-1518736113180-a0cb937ffcc0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3",
       features: ["Compacto e leve", "Fácil transporte", "Controle de pressão", "Múltiplos bicos"]
     }
   ];
