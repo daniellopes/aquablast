@@ -69,7 +69,7 @@ const ServicesSection = () => {
   return (
     <section id="services" ref={sectionRef} className="py-24 px-6 bg-slate-50">
       <div className="container mx-auto">
-        <div className="max-w-3xl mx-auto text-center mb-16 opacity-0">
+        <div className="max-w-3xl mx-auto text-center mb-16">
           <span className="inline-block px-3 py-1 mb-4 text-sm bg-blue-50 text-primary font-medium rounded-full">
             Serviços
           </span>

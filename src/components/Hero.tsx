@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center py-20 px-6 overflow-hidden">
+    <section id='hero' className="relative min-h-screen flex items-center justify-center py-20 px-6 overflow-hidden">
       {/* Background Image with Overlay */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
-          backgroundImage: 'url("https://images.unsplash.com/photo-1581244277943-fe4a9c777189?q=80&w=2831&auto=format&fit=crop&ixlib=rb-4.0.3")', 
+          backgroundImage: 'url("blastcabinet.png")', 
           backgroundPosition: 'center 30%'
         }}
       >

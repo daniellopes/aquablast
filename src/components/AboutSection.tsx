@@ -48,7 +48,7 @@ const AboutSection = () => {
             <div className="relative">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden">
                 <img 
-                  src="https://clickpetroleoegas.com.br/wp-content/uploads/2025/02/NKS-Vulcanizados-nova-fabrica-ceara-vagas-de-emprego-investimento.png" 
+                  src="fábrica.png" 
                   alt="Fábrica Aquablast" 
                   className="w-full h-full object-cover"
                 />
