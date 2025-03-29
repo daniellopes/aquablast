@@ -115,6 +115,8 @@
     height: auto;
     display: block;
     width: auto;
+    margin: 0 auto;
+    box-sizing: content-box; /* Ensure padding doesn't affect dimensions */
   }
 
   .heading-xl {

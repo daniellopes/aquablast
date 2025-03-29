@@ -13,12 +13,11 @@ const Hero = () => {
           {/* Large Prominent Logo */}
           <div className="mb-10 opacity-0 animate-fade-in" style={{ animationDelay: '0.1s' }}>
             <div className="logo-container h-48 flex items-center justify-center">
-              <div className="max-w-[380px] mx-auto">
+              <div className="max-w-[450px] mx-auto">
                 <img 
-                  src="/aquablast-logo.svg" 
+                  src="/aquablast-logo.png" 
                   alt="Aquablast Logo" 
                   className="h-40 md:h-44 max-h-full w-auto"
-                  style={{ objectFit: 'contain', padding: '10px 20px' }}
                 />
               </div>
             </div>

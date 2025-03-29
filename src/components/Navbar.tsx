@@ -48,25 +48,24 @@ const Navbar = () => {
       {/* Desktop Navbar */}
       <nav
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-8 px-6 md:px-12 hidden md:block",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12 hidden md:block",
           scrolled ? "bg-aqua-blue shadow-md" : "bg-aqua-blue"
         )}
       >
-        <div className="max-w-7xl mx-auto flex flex-col items-center">
-          {/* Logo - Centered */}
-          <div className="h-24 flex items-center justify-center mb-4 px-4 w-full">
-            <a href="#hero" className="flex items-center logo-container max-w-[300px] mx-auto">
+        <div className="max-w-7xl mx-auto flex flex-row items-center justify-between">
+          {/* Logo - Always left-aligned */}
+          <div className="flex items-center justify-center px-4 h-16">
+            <a href="#hero" className="flex items-center logo-container max-w-[200px]">
               <img 
-                src="/aquablast-logo.svg" 
+                src="/aquablast-logo.png" 
                 alt="Aquablast Logo" 
-                className="h-20 max-h-full w-auto"
-                style={{ objectFit: 'contain', padding: '8px 16px' }}
+                className="h-14 max-h-full w-auto transition-all duration-300"
               />
             </a>
           </div>
 
-          {/* Desktop Menu - Horizontal under logo */}
-          <div className="flex space-x-10">
+          {/* Desktop Menu */}
+          <div className="flex space-x-8">
             {menuItems.map((item, index) => (
               <a
                 key={index}
@@ -92,12 +91,11 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="h-14 flex items-center">
-            <a href="#hero" className="flex items-center logo-container max-w-[200px]">
+            <a href="#hero" className="flex items-center logo-container max-w-[250px]">
               <img 
-                src="/aquablast-logo.svg" 
+                src="/aquablast-logo.png" 
                 alt="Aquablast Logo" 
                 className="h-12 max-h-full w-auto"
-                style={{ objectFit: 'contain', padding: '4px 12px' }}
               />
             </a>
           </div>
@@ -121,12 +119,11 @@ const Navbar = () => {
         >
           <div className="absolute top-6 left-0 w-full px-6 logo-container">
             <div className="h-14 flex items-center justify-center">
-              <div className="max-w-[200px] mx-auto">
+              <div className="max-w-[250px] mx-auto">
                 <img 
-                  src="/aquablast-logo.svg" 
+                  src="/aquablast-logo.png" 
                   alt="Aquablast Logo" 
                   className="h-12 max-h-full w-auto"
-                  style={{ objectFit: 'contain', padding: '4px 12px' }}
                 />
               </div>
             </div>

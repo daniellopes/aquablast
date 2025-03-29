@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="250" viewBox="0 0 800 250" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <!-- Blue wave -->
+        <path d="M205,120 C180,80 155,140 125,140 C95,140 70,80 45,120" stroke="#2953A0" stroke-width="20" fill="none" stroke-linecap="round"/>
+        
+        <!-- AQUABLAST text -->
+        <g fill="#2953A0" transform="translate(195, 70)">
+            <path d="M0,110 L20,40 L55,40 L75,110 L55,110 L50,95 L25,95 L20,110 L0,110 Z M30,80 L45,80 L40,60 L35,80 Z"/>
+            <path d="M90,40 L125,40 C140,40 152,52 152,70 C152,88 140,110 120,110 L90,110 L90,40 Z M110,60 L110,90 L120,90 C125,90 130,85 130,75 C130,65 125,60 120,60 L110,60 Z"/>
+            <path d="M175,40 L160,110 L185,110 L200,40 L175,40 Z"/>
+            <path d="M205,40 L265,40 L265,60 L230,60 L230,65 L260,65 L260,85 L230,85 L230,90 L265,90 L265,110 L205,110 L205,40 Z"/>
+            <path d="M280,40 L345,40 L345,60 L320,60 L320,110 L300,110 L300,60 L280,60 L280,40 Z"/>
+            <path d="M355,40 L415,40 L415,60 L380,60 L380,65 L410,65 L410,85 L380,85 L380,90 L415,90 L415,110 L355,110 L355,40 Z"/>
+            <path d="M425,40 L485,40 L485,60 L450,60 L450,65 L480,65 L480,85 L450,85 L450,90 L485,90 L485,110 L425,110 L425,40 Z"/>
+            <path d="M490,40 L550,40 L550,60 L530,60.0 L530,110 L510,110 L510,60 L490,60 L490,40 Z"/>
+        </g>
+        
+        <!-- Red line -->
+        <line x1="195" y1="120" x2="635" y2="120" stroke="#EF4444" stroke-width="6"/>
+        
+        <!-- Subtitle -->
+        <text x="400" y="160" fill="#6B7280" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">SOLUÇÕES DE JATEAMENTO ÚMIDO</text>
+    </g>
+</svg> 
