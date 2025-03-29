@@ -1,109 +1,102 @@
-
-import { useRef, useEffect } from 'react';
-import { Wrench, School, Settings } from 'lucide-react';
+import { ArrowRight, ArrowRightCircle, Shield, Droplets, Clock } from 'lucide-react';
 
 const ServicesSection = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const servicesRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fade-in');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    servicesRefs.current.forEach((service) => {
-      if (service) observer.observe(service);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   const services = [
     {
-      icon: <Wrench className="h-8 w-8 text-primary" />,
-      title: "Manutenção e Suporte Técnico",
-      description: "Oferecemos serviços de manutenção preventiva e corretiva para garantir o perfeito funcionamento dos equipamentos, maximizando sua vida útil e minimizando tempo de inatividade.",
+      id: 'jateamento',
+      title: 'Jateamento Úmido para Peças Encrustadas',
+      description: 'Removemos eficientemente sujeira, ferrugem e contaminantes de suas peças com nossa tecnologia de jateamento úmido de alta pressão, garantindo um acabamento impecável sem danificar os materiais.',
+      icon: <Droplets size={48} className="text-[#1E3A8A]" />,
       features: [
-        "Atendimento técnico especializado",
-        "Peças de reposição originais",
-        "Planos de manutenção preventiva",
-        "Diagnóstico remoto de problemas"
+        'Limpeza profunda sem danos à superfície',
+        'Ideal para peças com sujeira resistente',
+        'Compatível com diversos materiais',
+        'Ecologicamente responsável',
       ]
     },
     {
-      icon: <Settings className="h-8 w-8 text-primary" />,
-      title: "Personalização de Equipamentos",
-      description: "Desenvolvemos soluções sob medida para atender às necessidades específicas de cada cliente, criando equipamentos adaptados aos seus processos produtivos e espaços disponíveis.",
+      id: 'manutencao',
+      title: 'Manutenção Preventiva e Corretiva',
+      description: 'Oferecemos serviços completos de manutenção para equipamentos de jateamento, garantindo maior vida útil e desempenho consistente dos seus sistemas.',
+      icon: <Shield size={48} className="text-[#1E3A8A]" />,
       features: [
-        "Projetos customizados",
-        "Adaptação à linha de produção",
-        "Dimensionamento ideal",
-        "Integração com sistemas existentes"
+        'Visitas técnicas programadas',
+        'Substituição de componentes desgastados',
+        'Ajustes e calibrações precisas',
+        'Diagnóstico preventivo de falhas',
       ]
     },
     {
-      icon: <School className="h-8 w-8 text-primary" />,
-      title: "Treinamento para Operadores",
-      description: "Realizamos treinamentos completos para operadores, garantindo a utilização correta dos equipamentos, maximizando a eficiência e segurança nas operações.",
+      id: 'consultoria',
+      title: 'Consultoria e Treinamento',
+      description: 'Capacitamos sua equipe com treinamentos especializados e oferecemos consultoria para implementação das melhores práticas de jateamento úmido em seu negócio.',
+      icon: <Clock size={48} className="text-[#1E3A8A]" />,
       features: [
-        "Capacitação técnica",
-        "Operação segura e eficiente",
-        "Melhores práticas de utilização",
-        "Certificação de operadores"
+        'Treinamento personalizado',
+        'Consultoria em processos de jateamento',
+        'Otimização de recursos e custos',
+        'Implementação de protocolos de segurança',
       ]
     }
   ];
 
   return (
-    <section id="services" ref={sectionRef} className="py-24 px-6 bg-slate-50">
-      <div className="container mx-auto">
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <span className="inline-block px-3 py-1 mb-4 text-sm bg-blue-50 text-primary font-medium rounded-full">
-            Serviços
-          </span>
-          <h2 className="heading-lg mb-6 text-gray-900">
-            Suporte Completo para Seu Negócio
-          </h2>
-          <p className="body-md text-gray-600 max-w-2xl mx-auto">
-            Além de equipamentos de alta qualidade, oferecemos serviços especializados para garantir o melhor desempenho e longevidade das suas máquinas de jateamento.
+    <section id="services" className="py-24 bg-[#F3F4F6]">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="heading-lg text-[#1E3A8A] mb-4">Nossos Serviços</h2>
+          <p className="body-lg text-[#4B5563] max-w-3xl mx-auto">
+            Oferecemos soluções completas em jateamento úmido, desde serviços especializados 
+            até treinamento e manutenção, tudo com a qualidade e excelência Aquablast.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              ref={(el) => (servicesRefs.current[index] = el)}
-              className="bg-white rounded-2xl p-8 shadow-md transition-all duration-300 hover:shadow-lg hover:translate-y-[-5px] opacity-0"
-              style={{ animationDelay: `${0.2 * (index + 1)}s` }}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {services.map((service) => (
+            <div 
+              key={service.id} 
+              className="bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-lg border border-gray-100"
             >
-              <div className="bg-blue-50 inline-flex items-center justify-center rounded-xl p-3 mb-6">
-                {service.icon}
+              <div className="p-8">
+                <div className="mb-6 flex justify-center">
+                  {service.icon}
+                </div>
+                <h3 className="text-xl font-bold text-[#1E3A8A] text-center mb-4">{service.title}</h3>
+                <p className="text-[#4B5563] text-center mb-6">
+                  {service.description}
+                </p>
+                <div className="mb-6">
+                  <ul className="space-y-2">
+                    {service.features.map((feature, index) => (
+                      <li key={index} className="flex items-start">
+                        <ArrowRightCircle size={16} className="text-[#EF4444] mr-2 mt-1 flex-shrink-0" />
+                        <span className="text-[#4B5563]">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-6 flex justify-center">
+                  <a 
+                    href="#contact" 
+                    className="inline-flex items-center justify-center px-6 py-3 bg-[#EF4444] text-white rounded-md transition-all duration-300 hover:bg-[#1E3A8A]"
+                  >
+                    Solicitar serviço
+                    <ArrowRight size={16} className="ml-2" />
+                  </a>
+                </div>
               </div>
-              <h3 className="text-xl font-semibold mb-4 text-gray-900">{service.title}</h3>
-              <p className="text-gray-600 mb-6">{service.description}</p>
-              
-              <ul className="space-y-2">
-                {service.features.map((feature, i) => (
-                  <li key={i} className="flex items-center text-sm text-gray-700">
-                    <span className="mr-2 text-primary">•</span> {feature}
-                  </li>
-                ))}
-              </ul>
             </div>
           ))}
+        </div>
+
+        <div className="mt-16 text-center">
+          <a 
+            href="#contact" 
+            className="inline-flex items-center text-[#1E3A8A] font-medium hover:text-[#EF4444] transition-colors"
+          >
+            Precisa de um serviço personalizado? Entre em contato conosco
+            <ArrowRight size={18} className="ml-2" />
+          </a>
         </div>
       </div>
     </section>

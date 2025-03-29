@@ -1,11 +1,12 @@
-
 import { useRef, useEffect } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Target, Eye, Heart } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const AboutSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+  const missionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -23,6 +24,7 @@ const AboutSection = () => {
     if (sectionRef.current) observer.observe(sectionRef.current);
     if (contentRef.current) observer.observe(contentRef.current);
     if (imageRef.current) observer.observe(imageRef.current);
+    if (missionRef.current) observer.observe(missionRef.current);
 
     return () => observer.disconnect();
   }, []);
@@ -35,10 +37,25 @@ const AboutSection = () => {
     "Sistemas avançados de filtragem e recuperação de abrasivos"
   ];
 
+  const values = [
+    {
+      title: "Qualidade",
+      description: "Compromisso com resultados impecáveis e consistentes."
+    },
+    {
+      title: "Atendimento",
+      description: "Um atendimento humanizado e dedicado para entender as necessidades específicas de cada cliente."
+    },
+    {
+      title: "Treinamento",
+      description: "Capacitação contínua de nossa equipe, com treinamentos práticos liderados por William, nosso fundador, para garantir o uso correto e eficiente do maquinário."
+    }
+  ];
+
   return (
     <section id="about" ref={sectionRef} className="py-24 px-6 bg-white">
       <div className="container mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
           {/* Image Side */}
           <div 
             ref={imageRef} 
@@ -55,7 +72,7 @@ const AboutSection = () => {
               </div>
               <div className="absolute -bottom-8 -right-8 bg-primary rounded-2xl p-6 shadow-xl max-w-xs hidden md:block">
                 <p className="text-white font-medium text-lg">
-                  "Mais de 15 anos de experiência em soluções de jateamento para o setor automotivo"
+                  "Mais de 15 anos de experiência em soluções de jateamento para o setor industrial"
                 </p>
               </div>
               <div className="absolute -top-8 -left-8 h-24 w-24 bg-primary rounded-full z-[1]"></div>
@@ -72,10 +89,18 @@ const AboutSection = () => {
               Sobre a Aquablast
             </span>
             <h2 className="heading-lg mb-6 text-gray-900">
-              Liderando Inovações em Equipamentos de Jateamento
+              Soluções Eficientes para o Mercado
             </h2>
+            <p className="body-md text-gray-600 mb-6">
+              Na Aquablast, oferecemos uma solução eficiente para limpeza de peças por meio de
+              jateamento úmido, proporcionando resultados rápidos, eficazes e sustentáveis.
+              Nosso foco é eliminar sujeiras encrustadas ou resíduos, cuidando da integridade e
+              acabamento das peças. Com um atendimento próximo e personalizado, buscamos sempre
+              garantir uma boa experiência a cada cliente.
+            </p>
+            
             <p className="body-md text-gray-600 mb-8">
-              A Aquablast é uma empresa especializada no desenvolvimento, fabricação e manutenção de máquinas de jateamento para o setor automotivo. Com uma trajetória de excelência e inovação, nossos equipamentos são reconhecidos por sua qualidade, eficiência e precisão.
+              A Aquablast é uma empresa especializada no desenvolvimento, fabricação e manutenção de máquinas de jateamento para diversos setores industriais. Com uma trajetória de excelência e inovação, nossos equipamentos são reconhecidos por sua qualidade, eficiência e precisão.
             </p>
             
             <h3 className="text-xl font-semibold mb-4 text-gray-800">Nossos Diferenciais</h3>
@@ -89,13 +114,117 @@ const AboutSection = () => {
                 </li>
               ))}
             </ul>
-            
-            <div className="bg-gray-50 border border-gray-100 rounded-xl p-6">
-              <h4 className="text-gray-900 font-semibold mb-2">Nossa Missão</h4>
-              <p className="text-gray-700">
-                Fornecer soluções inovadoras e de alta qualidade para o tratamento de superfícies, contribuindo para a eficiência e produtividade de nossos clientes.
+          </div>
+        </div>
+
+        {/* Mission, Vision, Values Section */}
+        <div className="mt-20 mb-12">
+          <h2 className="heading-lg text-[#1E3A8A] text-center mb-16">Missão, Visão e Valores</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Mission Card */}
+            <div className="bg-[#F3F4F6] p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+              <div className="mb-6 flex justify-center">
+                <div className="w-16 h-16 bg-[#1E3A8A] rounded-full flex items-center justify-center">
+                  <Target size={32} className="text-white" />
+                </div>
+              </div>
+              <h3 className="text-xl font-bold text-[#1E3A8A] text-center mb-4">Nossa Missão</h3>
+              <p className="text-[#4B5563] text-center">
+                Oferecer soluções de jateamento úmido de alta qualidade, com atendimento personalizado e 
+                resultados superiores, transformando o mercado de limpeza industrial com técnicas eficientes 
+                e ecologicamente responsáveis.
               </p>
             </div>
+            
+            {/* Vision Card */}
+            <div className="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-[#F3F4F6]">
+              <div className="mb-6 flex justify-center">
+                <div className="w-16 h-16 bg-[#1E3A8A] rounded-full flex items-center justify-center">
+                  <Eye size={32} className="text-white" />
+                </div>
+              </div>
+              <h3 className="text-xl font-bold text-[#1E3A8A] text-center mb-4">Nossa Visão</h3>
+              <p className="text-[#4B5563] text-center">
+                Ser reconhecida como líder no mercado de jateamento úmido no Brasil, estabelecendo 
+                novos padrões de excelência, inovação e sustentabilidade, e tornando-se referência 
+                para clientes, fornecedores e concorrentes.
+              </p>
+            </div>
+            
+            {/* Values Card */}
+            <div className="bg-[#F3F4F6] p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+              <div className="mb-6 flex justify-center">
+                <div className="w-16 h-16 bg-[#1E3A8A] rounded-full flex items-center justify-center">
+                  <Heart size={32} className="text-white" />
+                </div>
+              </div>
+              <h3 className="text-xl font-bold text-[#1E3A8A] text-center mb-4">Nossos Valores</h3>
+              <ul className="text-[#4B5563] space-y-2">
+                <li className="flex items-start">
+                  <span className="text-[#EF4444] mr-2">•</span>
+                  <span>Excelência em todos os processos e resultados</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#EF4444] mr-2">•</span>
+                  <span>Compromisso com a satisfação do cliente</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#EF4444] mr-2">•</span>
+                  <span>Responsabilidade ambiental e práticas sustentáveis</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#EF4444] mr-2">•</span>
+                  <span>Inovação constante em produtos e serviços</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#EF4444] mr-2">•</span>
+                  <span>Ética e transparência em todas as relações</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        {/* Company Story */}
+        <div className="mt-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 className="heading-md text-[#1E3A8A] mb-6">Nossa História</h2>
+            <p className="body-md text-[#4B5563] mb-4">
+              Fundada com o propósito de revolucionar o mercado de limpeza industrial, a Aquablast 
+              nasceu da paixão por entregar resultados superiores e sustentáveis. Nossa jornada começou 
+              com uma visão clara: oferecer soluções de jateamento úmido que superassem as expectativas dos clientes.
+            </p>
+            <p className="body-md text-[#4B5563] mb-4">
+              Ao longo dos anos, investimos em tecnologia, capacitação da equipe e otimização de processos 
+              para garantir que cada projeto seja executado com excelência. Hoje, somos reconhecidos pela 
+              qualidade de nossos serviços e pelo compromisso com a satisfação do cliente.
+            </p>
+            <a 
+              href="#contact" 
+              className="inline-flex items-center mt-4 text-[#1E3A8A] font-medium hover:text-[#EF4444] transition-colors"
+            >
+              Entre em contato conosco
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                className="h-5 w-5 ml-2" 
+                viewBox="0 0 20 20" 
+                fill="currentColor"
+              >
+                <path 
+                  fillRule="evenodd" 
+                  d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" 
+                  clipRule="evenodd" 
+                />
+              </svg>
+            </a>
+          </div>
+          <div className="rounded-xl overflow-hidden shadow-lg">
+            <img 
+              src="/company.jpg" 
+              alt="Aquablast History" 
+              className="w-full h-auto object-cover"
+            />
           </div>
         </div>
       </div>

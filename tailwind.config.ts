@@ -1,5 +1,5 @@
-
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
 	darkMode: ["class"],
@@ -62,6 +62,23 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				aqua: {
+					blue: {
+						light: '#4169E1',
+						DEFAULT: '#1E3A8A',
+						dark: '#0F2557'
+					},
+					gray: {
+						light: '#F3F4F6',
+						DEFAULT: '#6B7280',
+						dark: '#4B5563'
+					},
+					red: {
+						light: '#F87171',
+						DEFAULT: '#EF4444',
+						dark: '#DC2626'
+					}
 				}
 			},
 			borderRadius: {
@@ -101,6 +118,10 @@ export default {
 				'float': {
 					'0%, 100%': { transform: 'translateY(0)' },
 					'50%': { transform: 'translateY(-10px)' }
+				},
+				'pulse': {
+					'0%, 100%': { transform: 'scale(1)' },
+					'50%': { transform: 'scale(1.05)' }
 				}
 			},
 			animation: {
@@ -111,13 +132,26 @@ export default {
 				'fade-in-left': 'fade-in-left 0.7s ease-out forwards',
 				'slide-up': 'slide-up 0.7s ease-out forwards',
 				'scale-in': 'scale-in 0.5s ease-out forwards',
-				'float': 'float 6s ease-in-out infinite'
+				'float': 'float 6s ease-in-out infinite',
+				'pulse': 'pulse 2s ease-in-out infinite'
 			},
 			fontFamily: {
 				'sans': ['Inter', 'system-ui', 'sans-serif'],
-				'display': ['SF Pro Display', 'Inter', 'system-ui', 'sans-serif']
+				'display': ['Montserrat', 'SF Pro Display', 'Inter', 'system-ui', 'sans-serif']
+			},
+			boxShadow: {
+				'soft': '0 8px 30px rgba(0, 0, 0, 0.05)',
+				'card': '0 10px 30px rgba(0, 0, 0, 0.08)',
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [
+		plugin(function({ addUtilities }) {
+			addUtilities({
+				'.bg-blur': {
+					'@apply backdrop-blur-md bg-white/70': {}
+				}
+			})
+		})
+	],
 } satisfies Config;
