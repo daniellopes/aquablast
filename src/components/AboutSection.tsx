@@ -221,7 +221,7 @@ const AboutSection = () => {
           </div>
           <div className="rounded-xl overflow-hidden shadow-lg">
             <img 
-              src="/company.jpg" 
+              src="company.jpg" 
               alt="Aquablast History" 
               className="w-full h-auto object-cover"
             />
