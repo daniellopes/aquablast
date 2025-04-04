@@ -4,8 +4,8 @@ const ServicesSection = () => {
   const services = [
     {
       id: 'jateamento',
-      title: 'Jateamento Úmido para Peças Encrustadas',
-      description: 'Removemos eficientemente sujeira, ferrugem e contaminantes de suas peças com nossa tecnologia de jateamento úmido de alta pressão, garantindo um acabamento impecável sem danificar os materiais.',
+      title: 'Hidrojateamento para Peças Encrustadas',
+      description: 'Removemos eficientemente sujeira, ferrugem e contaminantes de suas peças com nossa tecnologia de hidrojateamento de alta pressão, garantindo um acabamento impecável sem danificar os materiais.',
       icon: <Droplets size={48} className="text-[#1E3A8A]" />,
       features: [
         'Limpeza profunda sem danos à superfície',
@@ -17,7 +17,7 @@ const ServicesSection = () => {
     {
       id: 'manutencao',
       title: 'Manutenção Preventiva e Corretiva',
-      description: 'Oferecemos serviços completos de manutenção para equipamentos de jateamento, garantindo maior vida útil e desempenho consistente dos seus sistemas.',
+      description: 'Oferecemos serviços completos de manutenção para equipamentos de hidrojateamento, garantindo maior vida útil e desempenho consistente dos seus sistemas.',
       icon: <Shield size={48} className="text-[#1E3A8A]" />,
       features: [
         'Visitas técnicas programadas',
@@ -29,11 +29,11 @@ const ServicesSection = () => {
     {
       id: 'consultoria',
       title: 'Consultoria e Treinamento',
-      description: 'Capacitamos sua equipe com treinamentos especializados e oferecemos consultoria para implementação das melhores práticas de jateamento úmido em seu negócio.',
+      description: 'Capacitamos sua equipe com treinamentos especializados e oferecemos consultoria para implementação das melhores práticas de hidrojateamento em seu negócio.',
       icon: <Clock size={48} className="text-[#1E3A8A]" />,
       features: [
         'Treinamento personalizado',
-        'Consultoria em processos de jateamento',
+        'Consultoria em processos de hidrojateamento',
         'Otimização de recursos e custos',
         'Implementação de protocolos de segurança',
       ]
@@ -46,7 +46,7 @@ const ServicesSection = () => {
         <div className="text-center mb-16">
           <h2 className="heading-lg text-[#1E3A8A] mb-4">Nossos Serviços</h2>
           <p className="body-lg text-[#4B5563] max-w-3xl mx-auto">
-            Oferecemos soluções completas em jateamento úmido, desde serviços especializados 
+            Oferecemos soluções completas em hidrojateamento, desde serviços especializados 
             até treinamento e manutenção, tudo com a qualidade e excelência Aquablast.
           </p>
         </div>

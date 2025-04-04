@@ -30,11 +30,11 @@ const AboutSection = () => {
   }, []);
 
   const differentials = [
-    "Tecnologia de ponta com sistemas automatizados",
-    "Equipamentos personalizados para necessidades específicas",
+    "Solução eficiente de hidrojateamento para diversos tipos de peças",
+    "Abrasivos específicos para diferentes necessidades de limpeza",
     "Suporte técnico especializado e manutenção preventiva",
     "Máquinas com alta eficiência energética",
-    "Sistemas avançados de filtragem e recuperação de abrasivos"
+    "Sistema de decantação e recuperação de abrasivos"
   ];
 
   const values = [
@@ -93,14 +93,14 @@ const AboutSection = () => {
             </h2>
             <p className="body-md text-gray-600 mb-6">
               Na Aquablast, oferecemos uma solução eficiente para limpeza de peças por meio de
-              jateamento úmido, proporcionando resultados rápidos, eficazes e sustentáveis.
-              Nosso foco é eliminar sujeiras encrustadas ou resíduos, cuidando da integridade e
+              hidrojateamento, proporcionando resultados rápidos, eficazes e sustentáveis.
+              Nosso foco é eliminar sujeiras encrustadas, resíduos e oleosidade, cuidando da integridade e
               acabamento das peças. Com um atendimento próximo e personalizado, buscamos sempre
               garantir uma boa experiência a cada cliente.
             </p>
             
             <p className="body-md text-gray-600 mb-8">
-              A Aquablast é uma empresa especializada no desenvolvimento, fabricação e manutenção de máquinas de jateamento para diversos setores industriais. Com uma trajetória de excelência e inovação, nossos equipamentos são reconhecidos por sua qualidade, eficiência e precisão.
+              A Aquablast é uma empresa especializada no desenvolvimento, fabricação e manutenção de máquinas de hidrojateamento para diversos setores industriais. Com uma trajetória de excelência e inovação, nossos equipamentos são reconhecidos por sua qualidade, eficiência e precisão.
             </p>
             
             <h3 className="text-xl font-semibold mb-4 text-gray-800">Nossos Diferenciais</h3>
@@ -131,7 +131,7 @@ const AboutSection = () => {
               </div>
               <h3 className="text-xl font-bold text-[#1E3A8A] text-center mb-4">Nossa Missão</h3>
               <p className="text-[#4B5563] text-center">
-                Oferecer soluções de jateamento úmido de alta qualidade, com atendimento personalizado e 
+                Oferecer soluções de hidrojateamento de alta qualidade, com atendimento personalizado e 
                 resultados superiores, transformando o mercado de limpeza industrial com técnicas eficientes 
                 e ecologicamente responsáveis.
               </p>
@@ -146,7 +146,7 @@ const AboutSection = () => {
               </div>
               <h3 className="text-xl font-bold text-[#1E3A8A] text-center mb-4">Nossa Visão</h3>
               <p className="text-[#4B5563] text-center">
-                Ser reconhecida como líder no mercado de jateamento úmido no Brasil, estabelecendo 
+                Ser reconhecida como líder no mercado de hidrojateamento no Brasil, estabelecendo 
                 novos padrões de excelência, inovação e sustentabilidade, e tornando-se referência 
                 para clientes, fornecedores e concorrentes.
               </p>
@@ -193,7 +193,7 @@ const AboutSection = () => {
             <p className="body-md text-[#4B5563] mb-4">
               Fundada com o propósito de revolucionar o mercado de limpeza industrial, a Aquablast 
               nasceu da paixão por entregar resultados superiores e sustentáveis. Nossa jornada começou 
-              com uma visão clara: oferecer soluções de jateamento úmido que superassem as expectativas dos clientes.
+              com uma visão clara: oferecer soluções de hidrojateamento que superassem as expectativas dos clientes.
             </p>
             <p className="body-md text-[#4B5563] mb-4">
               Ao longo dos anos, investimos em tecnologia, capacitação da equipe e otimização de processos 

@@ -22,6 +22,6 @@
     <line x1="85" y1="42" x2="215" y2="42" stroke="#EF4444" stroke-width="1.5" opacity="0.8" />
     
     <text x="90" y="35" class="text main-text" fill="url(#blue-gradient)">AQUABLAST</text>
-    <text x="95" y="52" class="text tagline" fill="#6B7280">SOLUÇÕES DE JATEAMENTO ÚMIDO</text>
+    <text x="95" y="52" class="text tagline" fill="#6B7280">SOLUÇÕES DE HIDROJATEAMENTO</text>
   </g>
 </svg> 
