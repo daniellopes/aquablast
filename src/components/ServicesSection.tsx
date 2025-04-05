@@ -55,9 +55,9 @@ const ServicesSection = () => {
           {services.map((service) => (
             <div 
               key={service.id} 
-              className="bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-lg border border-gray-100"
+              className="bg-white flex rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-lg border border-gray-100"
             >
-              <div className="p-8">
+              <div className="p-8 flex flex-col justify-between">
                 <div className="mb-6 flex justify-center">
                   {service.icon}
                 </div>

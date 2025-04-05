@@ -1,5 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { cn } from "@/lib/utils";
+import Index from '@/pages/Index';
+import { useEffect, useState } from 'react';
 
 const Hero = () => {
   return (
@@ -8,7 +10,7 @@ const Hero = () => {
       <div className="absolute inset-0 bg-[#F3F4F6]"></div>
       
       {/* Content Container */}
-      <div className="container mx-auto z-10 pt-16 sm:pt-24">
+      <div className="container pr-0 pl-0 sm:pr-8 sm:pl-8 mx-auto z-10 pt-16  ">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
           {/* Large Prominent Logo */}
           <div className="mb-6 sm:mb-10 opacity-0 animate-fade-in" style={{ animationDelay: '0.1s' }}>
@@ -97,27 +99,83 @@ const Hero = () => {
   );
 };
 
-// Carousel Component
 const Carousel = () => {
+  const images = [
+    "public/carrossel/_DSC0151.jpg",
+    "public/carrossel/_DSC0151.JPG",
+    "public/carrossel/_DSC0155.jpg",
+    "public/carrossel/_DSC0156.jpg",
+    "public/carrossel/_DSC0160.jpg",
+    "public/carrossel/_DSC0161.jpg",
+    "public/carrossel/_DSC0162.jpg",
+    "public/carrossel/_DSC0164.jpg",
+    "public/carrossel/_DSC0165.jpg",
+    "public/carrossel/_DSC0168.jpg",
+    "public/carrossel/_DSC0169.jpg",
+    "public/carrossel/_DSC0190.jpg",
+    "public/carrossel/_DSC0196.jpg",
+    "public/carrossel/_DSC0197.jpg",
+    "public/carrossel/_DSC0208.jpg",
+  ];
+
+  const imagesMobile = [
+    "public/carrossel-mobile/_DSC0169.jpg",
+    "public/carrossel-mobile/_DSC0177.jpg",
+    "public/carrossel-mobile/_DSC0185.jpg",
+    "public/carrossel-mobile/_DSC0186.jpg",
+    "public/carrossel-mobile/_DSC0190.jpg",
+    "public/carrossel-mobile/_DSC0216.jpg",
+    "public/carrossel-mobile/_DSC0219.jpg",
+  ];
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [showIndicators, setShowIndicators] = useState(true);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 650);
+
+  const nextSlide = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % (isMobile ? imagesMobile.length : images.length));
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + (isMobile ? imagesMobile.length : images.length)) % (isMobile ? imagesMobile.length : images.length));
+  };
+
+  // Efeito para avançar automaticamente
+  useEffect(() => {
+    const interval = setInterval(nextSlide, 3000); // Muda a imagem a cada 3 segundos
+    return () => clearInterval(interval); // Limpa o intervalo ao desmontar
+  }, [isMobile]);
+
+  // Efeito para verificar a largura da tela
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 650);
+      setShowIndicators(window.innerWidth >= 650);
+    };
+
+    handleResize(); // Verifica a largura inicial
+    window.addEventListener('resize', handleResize); // Adiciona o listener
+
+    return () => window.removeEventListener('resize', handleResize); // Limpa o listener ao desmontar
+  }, []);
+
+  const currentImages = isMobile ? imagesMobile : images;
+
   return (
     <div className="carousel-container bg-white">
       <h3 className="text-center text-[#1E3A8A] text-lg sm:text-xl font-semibold py-2 sm:py-3 md:py-4 bg-white">Conheça nossas máquinas e soluções</h3>
       
-      <div className="carousel-slide">
-        {/* Navigation dots with improved visibility */}
-        <div className="carousel-dots absolute bottom-2.5 sm:bottom-4 left-0 right-0 z-20 flex justify-center gap-2 sm:gap-3">
-          <button className="carousel-nav-dot bg-[#EF4444]" aria-label="Slide 1" aria-current="true"></button>
-          <button className="carousel-nav-dot bg-white/70 hover:bg-[#EF4444]/70" aria-label="Slide 2"></button>
-          <button className="carousel-nav-dot bg-white/70 hover:bg-[#EF4444]/70" aria-label="Slide 3"></button>
-          <button className="carousel-nav-dot bg-white/70 hover:bg-[#EF4444]/70" aria-label="Slide 4"></button>
-          <button className="carousel-nav-dot bg-white/70 hover:bg-[#EF4444]/70" aria-label="Slide 5"></button>
-        </div>
+      <div
+        className="carousel-slide relative h-[750px] sm:h-[280px] md:h-[400px] bg-cover bg-center"
+        style={{ backgroundImage: `url(${currentImages[currentIndex]})` }}
+      >
+        <div className="carousel-overlay"></div>
         
-        {/* Arrows with improved accessibility */}
+        {/* Botões de navegação */}
         <button 
           className="carousel-nav-button left-1 sm:left-3" 
           aria-label="Previous slide"
-          style={{ WebkitTapHighlightColor: 'transparent' }}
+          onClick={prevSlide}
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="#1E3A8A" className="w-5 h-5 sm:w-6 sm:h-6">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -126,33 +184,27 @@ const Carousel = () => {
         <button 
           className="carousel-nav-button right-1 sm:right-3" 
           aria-label="Next slide"
-          style={{ WebkitTapHighlightColor: 'transparent' }}
+          onClick={nextSlide}
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="#1E3A8A" className="w-5 h-5 sm:w-6 sm:h-6">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>
-        
-        {/* Current slide with improved overlay and responsive height */}
-        <div className="relative h-[220px] sm:h-[280px] md:h-[400px]">
-          <img 
-            src="blastcabinet.png" 
-            alt="Hidrojateamento Eficiente" 
-            className="w-full h-full object-cover absolute inset-0 z-0"
-          />
-          <div className="carousel-overlay"></div>
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-3 sm:p-6">
-            <h4 className="text-lg sm:text-2xl md:text-3xl font-bold text-white mb-1 sm:mb-2">Limpeza Profunda com Hidrojateamento</h4>
-            <p className="text-white text-xs sm:text-sm md:text-lg mb-3 sm:mb-6 max-w-xl">Elimine sujeiras encrustadas, resíduos e oleosidade com a nossa solução eficiente e ecológica.</p>
-            <a 
-              href="#services" 
-              className="px-4 sm:px-6 py-2 sm:py-3 bg-[#EF4444] text-white rounded-md text-sm sm:text-base hover:bg-[#EF4444]/90 transition-colors touch-target"
-            >
-              Saiba mais
-            </a>
-          </div>
-        </div>
       </div>
+
+      {/* Indicadores de navegação */}
+      {showIndicators && (
+        <div className="carousel-dots absolute bottom-2.5 sm:bottom-4 left-0 right-0 z-20 flex justify-center gap-2 sm:gap-3">
+          {images.map((_, index) => (
+            <button 
+              key={index} 
+              className={`carousel-nav-dot ${currentIndex === index ? 'bg-[#EF4444]' : 'bg-white/70 hover:bg-[#EF4444]/70'}`} 
+              aria-label={`Slide ${index + 1}`} 
+              onClick={() => setCurrentIndex(index)}
+            ></button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

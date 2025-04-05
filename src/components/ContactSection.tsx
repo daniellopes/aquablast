@@ -82,7 +82,7 @@ const ContactSection = () => {
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
             {/* Contact Info */}
-            <div className="bg-white rounded-xl p-5 sm:p-8 shadow-md order-2 lg:order-1">
+            <div className="bg-white rounded-xl p-5 sm:p-8 shadow-md order-2 lg:order-1 h-full">
               <h3 className="text-xl font-bold text-[#1E3A8A] mb-5 sm:mb-6">Informações de Contato</h3>
               
               <div className="space-y-5 sm:space-y-6">
