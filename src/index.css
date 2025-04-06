@@ -230,7 +230,68 @@
   
   .carousel-slide {
     @apply relative overflow-hidden;
+    background-color: #f3f4f6;
+    background-image: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 50%, #f3f4f6 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
   }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Add loading states for images */
+.lazy-image {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.lazy-image.loaded {
+  opacity: 1;
+}
+
+/* Optimize image loading placeholder */
+.image-placeholder {
+  background-color: #f3f4f6;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loading spinner for carousel images */
+.loading-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid rgba(30, 58, 138, 0.1);
+  border-top-color: #1E3A8A;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Native lazy loading support for browsers that support it */
+img[loading="lazy"] {
+  -webkit-transition: opacity 0.5s ease-in-out;
+  transition: opacity 0.5s ease-in-out;
 }
 
 @layer utilities {
@@ -343,4 +404,32 @@
     height: 8px;
     margin: 0 4px;
   }
+}
+
+/* Add to existing CSS file - section placeholders */
+.section-placeholder {
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  visibility: hidden;
+  pointer-events: none;
+  position: relative;
+  scroll-margin-top: 80px;
+}
+
+/* Optimize FCP - ensure text is visible while fonts are loading */
+@font-face {
+  font-family: 'Inter';
+  font-display: swap;
+}
+
+/* Ensure first content optimizations */
+.logo-container img {
+  content-visibility: auto;
+  contain: layout style paint;
+}
+
+/* Prevent FCP issues - render immediately */
+.navbar, .hero {
+  content-visibility: auto;
 }

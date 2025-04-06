@@ -1,42 +1,94 @@
 import { ArrowRight } from 'lucide-react';
 import { cn } from "@/lib/utils";
-import Index from '@/pages/Index';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef, memo } from 'react';
 
 const Hero = () => {
+  // Add state to track when initial content is visible
+  const [contentVisible, setContentVisible] = useState(false);
+  
+  // Mark First Paint metrics when component mounts
+  useEffect(() => {
+    // Mark content visible as soon as possible
+    setContentVisible(true);
+    
+    // Report performance metric for first content paint
+    if ('performance' in window && 'mark' in performance) {
+      performance.mark('first-content-visible');
+    }
+    
+    // Mark a visual completeness metric
+    if (document.visibilityState === 'visible') {
+      const markVisuallyComplete = () => {
+        if ('performance' in window && 'mark' in performance) {
+          performance.mark('visually-complete');
+        }
+      };
+      
+      // Mark when the first animation completes
+      setTimeout(markVisuallyComplete, 1000);
+    }
+  }, []);
+
   return (
     <section id='hero' className="relative min-h-screen flex items-center justify-center py-16 px-4 sm:px-6 overflow-hidden">
       {/* Light gray background (#F3F4F6) as specified */}
       <div className="absolute inset-0 bg-[#F3F4F6]"></div>
       
       {/* Content Container */}
-      <div className="container pr-0 pl-0 sm:pr-8 sm:pl-8 mx-auto z-10 pt-16  ">
+      <div className="container pr-0 pl-0 sm:pr-8 sm:pl-8 mx-auto z-10 pt-16">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-          {/* Large Prominent Logo */}
-          <div className="mb-6 sm:mb-10 opacity-0 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+          {/* Large Prominent Logo - FCP and LCP Element - Remove animation delay for first content */}
+          <div className="mb-6 sm:mb-10 animate-fade-in" style={{ animationDuration: '0.5s' }}>
             <div className="logo-container h-32 sm:h-48 flex items-center justify-center">
               <div className="max-w-[280px] sm:max-w-[450px] mx-auto">
                 <img 
                   src="/aquablast-logo.png" 
                   alt="Aquablast Logo" 
                   className="h-28 sm:h-40 md:h-44 max-h-full w-auto"
+                  width="280"
+                  height="112"
+                  fetchPriority="high"
+                  decoding="async"
+                  loading="eager"
+                  style={{ contentVisibility: 'auto' }}
                 />
               </div>
             </div>
           </div>
           
-          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-[#1E3A8A] mb-4 sm:mb-6 opacity-0 animate-fade-in font-display tracking-tight leading-tight" style={{ animationDelay: '0.3s' }}>
+          {/* First meaningful text - Display immediately without animation delay */}
+          <h1 
+            className={cn(
+              "text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-[#1E3A8A] mb-4 sm:mb-6 font-display tracking-tight leading-tight",
+              contentVisible ? "opacity-100" : "opacity-0"
+            )} 
+            style={{ 
+              transition: 'opacity 0.3s ease-in',
+              willChange: 'opacity'
+            }}
+          >
             Aquablast – Soluções de Hidrojateamento para Peças Perfeitas
           </h1>
           
-          <p className="text-base sm:text-lg md:text-xl text-[#4B5563] mb-6 sm:mb-10 max-w-3xl mx-auto opacity-0 animate-fade-in leading-relaxed" style={{ animationDelay: '0.5s' }}>
+          {/* Description - Show quickly after header */}
+          <p 
+            className={cn(
+              "text-base sm:text-lg md:text-xl text-[#4B5563] mb-6 sm:mb-10 max-w-3xl mx-auto leading-relaxed",
+              contentVisible ? "opacity-100" : "opacity-0"
+            )}
+            style={{ 
+              transition: 'opacity 0.5s ease-in',
+              transitionDelay: '0.1s',
+              willChange: 'opacity'
+            }}
+          >
             Oferecemos produtos de Hidrojateamento para Peças Encrustadas, Sujas ou Oleosas,
             ideal para uma ampla gama de aplicações industriais. Confie na Aquablast para um
             resultado perfeito, rápido e eficaz!
           </p>
           
           {/* Prominent WhatsApp CTA Button */}
-          <div className="opacity-0 animate-fade-in w-full max-w-xs sm:max-w-none" style={{ animationDelay: '0.7s' }}>
+          <div className="opacity-0 animate-fade-in w-full max-w-xs sm:max-w-none" style={{ animationDelay: '0.7s', willChange: 'opacity, transform' }}>
             <a 
               href="https://wa.me/5521991239221" 
               target="_blank"
@@ -57,7 +109,7 @@ const Hero = () => {
             </a>
           </div>
           
-          <div className="mt-6 sm:mt-10 w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 opacity-0 animate-fade-in" style={{ animationDelay: '0.9s' }}>
+          <div className="opacity-0 animate-fade-in mt-6 sm:mt-10 w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6" style={{ animationDelay: '0.9s', willChange: 'opacity, transform' }}>
             <a 
               href="#products" 
               className={cn(
@@ -88,10 +140,15 @@ const Hero = () => {
           </div>
         </div>
         
-        {/* Image Carousel Section */}
-        <div className="mt-10 sm:mt-16 opacity-0 animate-fade-in" style={{ animationDelay: '1.1s' }}>
+        {/* Image Carousel Section - Defer loading with content-visibility */}
+        <div className="mt-10 sm:mt-16 opacity-0 animate-fade-in" style={{ 
+          animationDelay: '1.1s', 
+          willChange: 'opacity, transform',
+          contentVisibility: 'auto',
+          containIntrinsicSize: '0 400px' 
+        }}>
           <div className="max-w-5xl mx-auto">
-            <Carousel />
+            <MemoizedCarousel />
           </div>
         </div>
       </div>
@@ -102,7 +159,6 @@ const Hero = () => {
 const Carousel = () => {
   const images = [
     "/carrossel/_DSC0151.jpg",
-    "/carrossel/_DSC0151.JPG",
     "/carrossel/_DSC0155.jpg",
     "/carrossel/_DSC0156.jpg",
     "/carrossel/_DSC0160.jpg",
@@ -131,6 +187,75 @@ const Carousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showIndicators, setShowIndicators] = useState(true);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 650);
+  const [imagesLoaded, setImagesLoaded] = useState<{[key: string]: boolean}>({});
+  const [isCarouselVisible, setIsCarouselVisible] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<number | null>(null);
+
+  // Setup intersection observer to detect when carousel is visible
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '100px',
+      threshold: 0.1
+    };
+
+    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setIsCarouselVisible(true);
+          // Load the first image immediately when visible
+          loadImage(currentImages[currentIndex]);
+          // Load the next image as well
+          const nextIndex = (currentIndex + 1) % currentImages.length;
+          loadImage(currentImages[nextIndex]);
+          // Stop observing once visible
+          if (observer && carouselRef.current) {
+            observer.unobserve(carouselRef.current);
+          }
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(handleIntersection, observerOptions);
+    
+    if (carouselRef.current) {
+      observer.observe(carouselRef.current);
+    }
+
+    return () => {
+      if (observer && carouselRef.current) {
+        observer.unobserve(carouselRef.current);
+      }
+    };
+  }, []);
+
+  // Function to load an image
+  const loadImage = (src: string) => {
+    if (!imagesLoaded[src]) {
+      const img = new Image();
+      img.src = src;
+      img.loading = 'lazy';
+      img.onload = () => {
+        setImagesLoaded(prev => ({...prev, [src]: true}));
+      };
+    }
+  };
+
+  // Preload the next image when the current one changes
+  useEffect(() => {
+    if (!isCarouselVisible) return;
+    
+    const currentImages = isMobile ? imagesMobile : images;
+    
+    // Load the current image
+    loadImage(currentImages[currentIndex]);
+    
+    // Preload the next image
+    const nextIndex = (currentIndex + 1) % currentImages.length;
+    loadImage(currentImages[nextIndex]);
+    
+  }, [currentIndex, isMobile, images, imagesMobile, imagesLoaded, isCarouselVisible]);
 
   const nextSlide = () => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % (isMobile ? imagesMobile.length : images.length));
@@ -142,33 +267,80 @@ const Carousel = () => {
 
   // Efeito para avançar automaticamente
   useEffect(() => {
-    const interval = setInterval(nextSlide, 3000); // Muda a imagem a cada 3 segundos
-    return () => clearInterval(interval); // Limpa o intervalo ao desmontar
-  }, [isMobile]);
+    if (!isCarouselVisible) return;
+    
+    timerRef.current = window.setTimeout(nextSlide, 3000); // Muda a imagem a cada 3 segundos
+    
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    }; 
+  }, [currentIndex, isMobile, isCarouselVisible]);
 
   // Efeito para verificar a largura da tela
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 650);
-      setShowIndicators(window.innerWidth >= 650);
+      const newIsMobile = window.innerWidth < 650;
+      
+      // Only update if the mobile state has changed to prevent unnecessary renders
+      if (newIsMobile !== isMobile) {
+        setIsMobile(newIsMobile);
+        setShowIndicators(!newIsMobile);
+        
+        // Load the appropriate image for the new screen size
+        const currentImages = newIsMobile ? imagesMobile : images;
+        loadImage(currentImages[currentIndex]);
+      }
     };
 
     handleResize(); // Verifica a largura inicial
-    window.addEventListener('resize', handleResize); // Adiciona o listener
+    window.addEventListener('resize', handleResize, { passive: true }); // Passive listener for better performance
 
     return () => window.removeEventListener('resize', handleResize); // Limpa o listener ao desmontar
-  }, []);
+  }, [isMobile, images, imagesMobile, currentIndex]);
 
   const currentImages = isMobile ? imagesMobile : images;
+  const currentImage = currentImages[currentIndex];
+  const imageLoaded = imagesLoaded[currentImage] || false;
 
   return (
-    <div className="carousel-container bg-white">
+    <div ref={carouselRef} className="carousel-container bg-white">
       <h3 className="text-center text-[#1E3A8A] text-lg sm:text-xl font-semibold py-2 sm:py-3 md:py-4 bg-white">Conheça nossas máquinas e soluções</h3>
       
       <div
         className="carousel-slide relative h-[750px] sm:h-[280px] md:h-[400px] bg-cover bg-center"
-        style={{ backgroundImage: `url(${currentImages[currentIndex]})` }}
+        style={{ 
+          backgroundImage: imageLoaded ? `url(${currentImage})` : 'none',
+          backgroundColor: '#f3f4f6', // Placeholder color while loading
+          willChange: 'background-image',
+          contain: 'paint'
+        }}
+        aria-label={`Slide ${currentIndex + 1} of ${currentImages.length}`}
+        role="img"
       >
+        {/* Hidden images to trigger browser preloading - each with loading="lazy" */}
+        <div style={{ display: 'none' }}>
+          {isCarouselVisible && currentImages.map((src, idx) => (
+            <img 
+              key={src} 
+              src={src} 
+              alt={`Slide ${idx + 1}`} 
+              loading="lazy" 
+              width="10" 
+              height="10"
+              onLoad={() => setImagesLoaded(prev => ({...prev, [src]: true}))}
+            />
+          ))}
+        </div>
+
+        {/* Loading indicator shown until image is loaded */}
+        {!imageLoaded && (
+          <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+            <div className="w-12 h-12 rounded-full border-2 border-blue-500 border-t-transparent animate-spin"></div>
+          </div>
+        )}
+        
         <div className="carousel-overlay"></div>
         
         {/* Botões de navegação */}
@@ -199,7 +371,8 @@ const Carousel = () => {
             <button 
               key={index} 
               className={`carousel-nav-dot ${currentIndex === index ? 'bg-[#EF4444]' : 'bg-white/70 hover:bg-[#EF4444]/70'}`} 
-              aria-label={`Slide ${index + 1}`} 
+              aria-label={`Go to slide ${index + 1}`}
+              aria-current={currentIndex === index ? 'true' : 'false'}
               onClick={() => setCurrentIndex(index)}
             ></button>
           ))}
@@ -208,5 +381,8 @@ const Carousel = () => {
     </div>
   );
 };
+
+// Memoize the carousel to prevent unnecessary re-renders
+const MemoizedCarousel = memo(Carousel);
 
 export default Hero;

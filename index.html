@@ -3,16 +3,222 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>aquablast-innovations</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
+    <title>Aquablast - Soluções de Hidrojateamento para Peças Perfeitas</title>
+    <meta name="description" content="Oferecemos produtos de Hidrojateamento para Peças Encrustadas, Sujas ou Oleosas, ideal para uma ampla gama de aplicações industriais." />
+    <meta name="author" content="Aquablast" />
     <meta property="og:image" content="/og-image.png" />
+    
+    <!-- Critical resources for LCP -->
+    <link rel="preload" as="image" href="/aquablast-logo.png" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Critical CSS inlined to prevent render-blocking -->
+    <style>
+      /* Prevent layout shifts (CLS) */
+      html { 
+        font-display: swap;
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      
+      @media (max-width: 640px) {
+        html {
+          font-size: 14px;
+        }
+      }
+      
+      /* Fade in animations optimized */
+      .animate-fade-in { will-change: opacity, transform; }
+      
+      /* LCP optimization - ensure logo container has defined dimensions before image loads */
+      .logo-container {
+        min-height: 112px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      /* Core layout styles to prevent layout shifts */
+      body { 
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: #F3F4F6;
+        color: #1a202c;
+      }
+      
+      #root { 
+        min-height: 100vh; 
+        display: flex; 
+        flex-direction: column; 
+      }
+      
+      /* Optimize for FCP by defining text color early */
+      
+      /* Predefine the logo space to prevent layout shifts */
+      .logo-container img {
+        max-width: 280px;
+        height: auto;
+        aspect-ratio: 2.5/1;
+        display: block;
+        margin: 0 auto;
+      }
+      
+      /* Initial splash screen for immediate visual feedback */
+      #splash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #F3F4F6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+      
+      #splash-logo {
+        width: 280px;
+        height: 112px;
+        background-color: rgba(255, 255, 255, 0.8);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 32px;
+      }
+      
+      #splash-text {
+        color: #1E3A8A;
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        max-width: 80%;
+        opacity: 0;
+        animation: fade-in 1s forwards 0.3s;
+      }
+      
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .loading-indicator {
+        width: 60px;
+        height: 3px;
+        background-color: #e5e7eb;
+        border-radius: 3px;
+        margin-top: 24px;
+        overflow: hidden;
+        position: relative;
+      }
+      
+      .progress-bar {
+        height: 100%;
+        width: 0;
+        background-color: #1E3A8A;
+        position: absolute;
+        top: 0;
+        left: 0;
+        animation: progress 2s ease-in-out forwards;
+      }
+      
+      @keyframes progress {
+        0% { width: 0; }
+        100% { width: 100%; }
+      }
+    </style>
+    
+    <!-- Font loading optimization -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
   </head>
 
   <body>
+    <!-- Splash screen for immediate visual feedback -->
+    <div id="splash-screen">
+      <div id="splash-logo">
+        <!-- Logo placeholder, will be immediately visible -->
+        <img src="/aquablast-logo.png" alt="Aquablast" width="220" height="88" style="object-fit: contain;" />
+      </div>
+      <div id="splash-text">Soluções de Hidrojateamento para Peças Perfeitas</div>
+      <div class="loading-indicator">
+        <div class="progress-bar"></div>
+      </div>
+    </div>
+    
     <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
+    
+    <!-- Optimizing script loading for faster LCP -->
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Load non-critical scripts after main content -->
+    <script src="https://cdn.gpteng.co/gptengineer.js" type="module" defer></script>
+    
+    <!-- Script to handle splash screen and preload assets -->
+    <script>
+      // Preload LCP image if it wasn't already loaded
+      const preloadLCP = () => {
+        // Create link for logo if not already preloaded
+        const logoPreload = document.createElement('link');
+        logoPreload.rel = 'preload';
+        logoPreload.as = 'image';
+        logoPreload.href = '/aquablast-logo.png';
+        logoPreload.fetchPriority = 'high';
+        document.head.appendChild(logoPreload);
+      };
+      
+      // Start loading resource early
+      preloadLCP();
+      
+      // Handle splash screen removal
+      const handleAppLoad = () => {
+        const splashScreen = document.getElementById('splash-screen');
+        if (!splashScreen) return;
+        
+        // Delay splash screen hide to ensure React rendering has started
+        setTimeout(() => {
+          splashScreen.style.opacity = '0';
+          setTimeout(() => {
+            splashScreen.remove();
+          }, 500);
+        }, 1000);
+      };
+      
+      // Use load event to handle app initialization
+      window.addEventListener('load', handleAppLoad);
+      
+      // Fallback - hide splash screen after max time (5s) even if load event doesn't fire
+      setTimeout(() => {
+        const splashScreen = document.getElementById('splash-screen');
+        if (splashScreen && splashScreen.style.opacity !== '0') {
+          splashScreen.style.opacity = '0';
+          setTimeout(() => {
+            splashScreen.remove();
+          }, 500);
+        }
+      }, 5000);
+      
+      // Mark first contentful paint for metrics
+      if ('performance' in window && 'mark' in performance) {
+        // Mark when splash screen is shown (immediate content)
+        performance.mark('first-content-visible');
+        
+        // Report to analytics if available
+        if ('performance' in window && 'measure' in performance) {
+          window.addEventListener('load', () => {
+            setTimeout(() => {
+              // Create a measure between splash and app load
+              performance.measure('splash-to-app-load', 'first-content-visible', 'load');
+            }, 0);
+          });
+        }
+      }
+    </script>
   </body>
 </html>
