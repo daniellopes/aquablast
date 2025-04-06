@@ -101,31 +101,31 @@ const Hero = () => {
 
 const Carousel = () => {
   const images = [
-    "public/carrossel/_DSC0151.jpg",
-    "public/carrossel/_DSC0151.JPG",
-    "public/carrossel/_DSC0155.jpg",
-    "public/carrossel/_DSC0156.jpg",
-    "public/carrossel/_DSC0160.jpg",
-    "public/carrossel/_DSC0161.jpg",
-    "public/carrossel/_DSC0162.jpg",
-    "public/carrossel/_DSC0164.jpg",
-    "public/carrossel/_DSC0165.jpg",
-    "public/carrossel/_DSC0168.jpg",
-    "public/carrossel/_DSC0169.jpg",
-    "public/carrossel/_DSC0190.jpg",
-    "public/carrossel/_DSC0196.jpg",
-    "public/carrossel/_DSC0197.jpg",
-    "public/carrossel/_DSC0208.jpg",
+    "/carrossel/_DSC0151.jpg",
+    "/carrossel/_DSC0151.JPG",
+    "/carrossel/_DSC0155.jpg",
+    "/carrossel/_DSC0156.jpg",
+    "/carrossel/_DSC0160.jpg",
+    "/carrossel/_DSC0161.jpg",
+    "/carrossel/_DSC0162.jpg",
+    "/carrossel/_DSC0164.jpg",
+    "/carrossel/_DSC0165.jpg",
+    "/carrossel/_DSC0168.jpg",
+    "/carrossel/_DSC0169.jpg",
+    "/carrossel/_DSC0190.jpg",
+    "/carrossel/_DSC0196.jpg",
+    "/carrossel/_DSC0197.jpg",
+    "/carrossel/_DSC0208.jpg",
   ];
 
   const imagesMobile = [
-    "public/carrossel-mobile/_DSC0169.jpg",
-    "public/carrossel-mobile/_DSC0177.jpg",
-    "public/carrossel-mobile/_DSC0185.jpg",
-    "public/carrossel-mobile/_DSC0186.jpg",
-    "public/carrossel-mobile/_DSC0190.jpg",
-    "public/carrossel-mobile/_DSC0216.jpg",
-    "public/carrossel-mobile/_DSC0219.jpg",
+    "/carrossel-mobile/_DSC0169.jpg",
+    "/carrossel-mobile/_DSC0177.jpg",
+    "/carrossel-mobile/_DSC0185.jpg",
+    "/carrossel-mobile/_DSC0186.jpg",
+    "/carrossel-mobile/_DSC0190.jpg",
+    "/carrossel-mobile/_DSC0216.jpg",
+    "/carrossel-mobile/_DSC0219.jpg",
   ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
