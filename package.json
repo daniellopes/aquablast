@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
+    "optimize-images": "node scripts/optimize-images.js",
     "mcp:start": "node puppeteer/mcp/start-server.js",
     "mcp:stop": "node puppeteer/mcp/stop-server.js",
     "puppeteer:example:basic": "node puppeteer/examples/basic-example.js",
@@ -89,10 +90,13 @@
     "lovable-tagger": "^1.1.7",
     "postcss": "^8.4.47",
     "sharp": "^0.34.0",
+    "svgo": "^3.3.2",
     "tailwindcss": "^3.4.11",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.0.1",
     "vite": "^5.4.1",
-    "vite-plugin-image-optimizer": "^1.1.8"
+    "vite-plugin-image-optimizer": "^1.1.8",
+    "vite-plugin-imagemin": "^0.6.1",
+    "vite-plugin-svg-icons": "^2.0.1"
   }
 }

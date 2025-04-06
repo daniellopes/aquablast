@@ -157,32 +157,45 @@ const Hero = () => {
 };
 
 const Carousel = () => {
-  const images = [
-    "/carrossel/_DSC0151.jpg",
-    "/carrossel/_DSC0155.jpg",
-    "/carrossel/_DSC0156.jpg",
-    "/carrossel/_DSC0160.jpg",
-    "/carrossel/_DSC0161.jpg",
-    "/carrossel/_DSC0162.jpg",
-    "/carrossel/_DSC0164.jpg",
-    "/carrossel/_DSC0165.jpg",
-    "/carrossel/_DSC0168.jpg",
-    "/carrossel/_DSC0169.jpg",
-    "/carrossel/_DSC0190.jpg",
-    "/carrossel/_DSC0196.jpg",
-    "/carrossel/_DSC0197.jpg",
-    "/carrossel/_DSC0208.jpg",
+  // Define the base paths and extensions for our images
+  const carouselBasePath = "/carrossel/";
+  const mobileBasePath = "/carrossel-mobile/";
+  
+  // Define image names without extensions
+  const imageNames = [
+    "_DSC0151",
+    "_DSC0155",
+    "_DSC0156",
+    "_DSC0160",
+    "_DSC0161",
+    "_DSC0162",
+    "_DSC0164",
+    "_DSC0165",
+    "_DSC0168",
+    "_DSC0169",
+    "_DSC0190",
+    "_DSC0196",
+    "_DSC0197",
+    "_DSC0208",
   ];
 
-  const imagesMobile = [
-    "/carrossel-mobile/_DSC0169.jpg",
-    "/carrossel-mobile/_DSC0177.jpg",
-    "/carrossel-mobile/_DSC0185.jpg",
-    "/carrossel-mobile/_DSC0186.jpg",
-    "/carrossel-mobile/_DSC0190.jpg",
-    "/carrossel-mobile/_DSC0216.jpg",
-    "/carrossel-mobile/_DSC0219.jpg",
+  const mobileImageNames = [
+    "_DSC0169",
+    "_DSC0177",
+    "_DSC0185",
+    "_DSC0186",
+    "_DSC0190",
+    "_DSC0216",
+    "_DSC0219",
   ];
+
+  // Generate image paths for WebP with JPG fallback
+  const getImagePaths = (basePath: string, imageName: string) => {
+    return {
+      webp: `${basePath}${imageName}.webp`,
+      jpg: `${basePath}${imageName}.jpg`
+    };
+  };
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showIndicators, setShowIndicators] = useState(true);
@@ -191,12 +204,13 @@ const Carousel = () => {
   const [isCarouselVisible, setIsCarouselVisible] = useState(false);
   const carouselRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | null>(null);
+  const [imageSizes, setImageSizes] = useState<{[key: string]: {width: number, height: number}}>({});
 
   // Setup intersection observer to detect when carousel is visible
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: '100px',
+      rootMargin: '200px', // Increase this to start loading earlier
       threshold: 0.1
     };
 
@@ -204,11 +218,10 @@ const Carousel = () => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           setIsCarouselVisible(true);
-          // Load the first image immediately when visible
-          loadImage(currentImages[currentIndex]);
-          // Load the next image as well
-          const nextIndex = (currentIndex + 1) % currentImages.length;
-          loadImage(currentImages[nextIndex]);
+          
+          // Start preloading images when carousel becomes visible
+          preloadFirstFewImages();
+          
           // Stop observing once visible
           if (observer && carouselRef.current) {
             observer.unobserve(carouselRef.current);
@@ -230,14 +243,63 @@ const Carousel = () => {
     };
   }, []);
 
+  // Get the current image paths based on device type
+  const getCurrentImagePaths = () => {
+    const names = isMobile ? mobileImageNames : imageNames;
+    const basePath = isMobile ? mobileBasePath : carouselBasePath;
+    return names.map(name => getImagePaths(basePath, name));
+  };
+
+  // Function to preload the first few images
+  const preloadFirstFewImages = () => {
+    const currentImages = getCurrentImagePaths();
+    
+    // Load the current image immediately with WebP and JPG fallback
+    loadImage(currentImages[currentIndex], true);
+    
+    // Preload the next 2 images with low priority
+    const numToPreload = Math.min(3, currentImages.length);
+    for (let i = 1; i < numToPreload; i++) {
+      const idx = (currentIndex + i) % currentImages.length;
+      loadImage(currentImages[idx], false);
+    }
+  };
+
   // Function to load an image
-  const loadImage = (src: string) => {
-    if (!imagesLoaded[src]) {
-      const img = new Image();
-      img.src = src;
-      img.loading = 'lazy';
-      img.onload = () => {
-        setImagesLoaded(prev => ({...prev, [src]: true}));
+  const loadImage = (imagePaths: {webp: string, jpg: string}, isPriority: boolean = false) => {
+    // Try to load WebP first
+    const webpLoaded = imagesLoaded[imagePaths.webp] || false;
+    const jpgLoaded = imagesLoaded[imagePaths.jpg] || false;
+    
+    if (!webpLoaded && !jpgLoaded) {
+      // Try WebP first
+      const imgWebp = new Image();
+      imgWebp.src = imagePaths.webp;
+      imgWebp.loading = isPriority ? 'eager' : 'lazy';
+      imgWebp.fetchPriority = isPriority ? 'high' : 'low';
+      
+      imgWebp.onload = () => {
+        setImagesLoaded(prev => ({...prev, [imagePaths.webp]: true}));
+        setImageSizes(prev => ({
+          ...prev, 
+          [imagePaths.webp]: {width: imgWebp.naturalWidth, height: imgWebp.naturalHeight}
+        }));
+      };
+      
+      imgWebp.onerror = () => {
+        // Fallback to JPG if WebP fails
+        const imgJpg = new Image();
+        imgJpg.src = imagePaths.jpg;
+        imgJpg.loading = isPriority ? 'eager' : 'lazy';
+        imgJpg.fetchPriority = isPriority ? 'high' : 'low';
+        
+        imgJpg.onload = () => {
+          setImagesLoaded(prev => ({...prev, [imagePaths.jpg]: true}));
+          setImageSizes(prev => ({
+            ...prev, 
+            [imagePaths.jpg]: {width: imgJpg.naturalWidth, height: imgJpg.naturalHeight}
+          }));
+        };
       };
     }
   };
@@ -246,39 +308,59 @@ const Carousel = () => {
   useEffect(() => {
     if (!isCarouselVisible) return;
     
-    const currentImages = isMobile ? imagesMobile : images;
+    const currentImages = getCurrentImagePaths();
     
-    // Load the current image
-    loadImage(currentImages[currentIndex]);
+    // Load the current image with high priority
+    loadImage(currentImages[currentIndex], true);
     
-    // Preload the next image
+    // Preload the next image with lower priority
     const nextIndex = (currentIndex + 1) % currentImages.length;
-    loadImage(currentImages[nextIndex]);
+    loadImage(currentImages[nextIndex], false);
     
-  }, [currentIndex, isMobile, images, imagesMobile, imagesLoaded, isCarouselVisible]);
+    // Also preload the one after that with even lower priority
+    const nextNextIndex = (currentIndex + 2) % currentImages.length;
+    setTimeout(() => {
+      loadImage(currentImages[nextNextIndex], false);
+    }, 500);
+    
+  }, [currentIndex, isMobile, isCarouselVisible]);
 
   const nextSlide = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % (isMobile ? imagesMobile.length : images.length));
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % (isMobile ? mobileImageNames.length : imageNames.length));
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prevIndex) => (prevIndex - 1 + (isMobile ? imagesMobile.length : images.length)) % (isMobile ? imagesMobile.length : images.length));
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + (isMobile ? mobileImageNames.length : imageNames.length)) % (isMobile ? mobileImageNames.length : imageNames.length));
   };
 
-  // Efeito para avançar automaticamente
+  // Effect for auto advancing the carousel
   useEffect(() => {
     if (!isCarouselVisible) return;
     
-    timerRef.current = window.setTimeout(nextSlide, 3000); // Muda a imagem a cada 3 segundos
+    // Only start the timer if the current image is loaded
+    const currentImages = getCurrentImagePaths();
+    const currentImage = currentImages[currentIndex];
+    
+    if (imagesLoaded[currentImage.webp] || imagesLoaded[currentImage.jpg]) {
+      timerRef.current = window.setTimeout(nextSlide, 3000); // Change image every 3 seconds
+    }
     
     return () => {
       if (timerRef.current !== null) {
         clearTimeout(timerRef.current);
       }
     }; 
-  }, [currentIndex, isMobile, isCarouselVisible]);
+  }, [currentIndex, isMobile, isCarouselVisible, imagesLoaded]);
 
-  // Efeito para verificar a largura da tela
+  // Effect to check screen width
   useEffect(() => {
     const handleResize = () => {
       const newIsMobile = window.innerWidth < 650;
@@ -288,64 +370,87 @@ const Carousel = () => {
         setIsMobile(newIsMobile);
         setShowIndicators(!newIsMobile);
         
+        // Reset the current index to 0 when switching between mobile and desktop
+        setCurrentIndex(0);
+        
         // Load the appropriate image for the new screen size
-        const currentImages = newIsMobile ? imagesMobile : images;
-        loadImage(currentImages[currentIndex]);
+        const currentImages = getCurrentImagePaths();
+        loadImage(currentImages[0], true);
       }
     };
 
-    handleResize(); // Verifica a largura inicial
+    handleResize(); // Check initial width
     window.addEventListener('resize', handleResize, { passive: true }); // Passive listener for better performance
 
-    return () => window.removeEventListener('resize', handleResize); // Limpa o listener ao desmontar
-  }, [isMobile, images, imagesMobile, currentIndex]);
+    return () => window.removeEventListener('resize', handleResize); // Clean up listener when unmounting
+  }, [isMobile]);
 
-  const currentImages = isMobile ? imagesMobile : images;
+  const currentImages = getCurrentImagePaths();
   const currentImage = currentImages[currentIndex];
-  const imageLoaded = imagesLoaded[currentImage] || false;
+  const imageLoaded = imagesLoaded[currentImage.webp] || imagesLoaded[currentImage.jpg] || false;
+
+  // Choose the image source based on what's loaded
+  const imageSrc = imagesLoaded[currentImage.webp] ? currentImage.webp : currentImage.jpg;
+  const imageDimensions = imageSizes[imageSrc] || { width: 1200, height: 800 };
 
   return (
-    <div ref={carouselRef} className="carousel-container bg-white">
-      <h3 className="text-center text-[#1E3A8A] text-lg sm:text-xl font-semibold py-2 sm:py-3 md:py-4 bg-white">Conheça nossas máquinas e soluções</h3>
+    <div ref={carouselRef} className="carousel-container bg-white rounded-lg shadow-md overflow-hidden">
+      <h3 className="text-center text-[#1E3A8A] text-lg sm:text-xl font-semibold py-2 sm:py-3 md:py-4 bg-white">
+        Conheça nossas máquinas e soluções
+      </h3>
       
-      <div
-        className="carousel-slide relative h-[750px] sm:h-[280px] md:h-[400px] bg-cover bg-center"
-        style={{ 
-          backgroundImage: imageLoaded ? `url(${currentImage})` : 'none',
-          backgroundColor: '#f3f4f6', // Placeholder color while loading
-          willChange: 'background-image',
-          contain: 'paint'
-        }}
-        aria-label={`Slide ${currentIndex + 1} of ${currentImages.length}`}
-        role="img"
-      >
-        {/* Hidden images to trigger browser preloading - each with loading="lazy" */}
-        <div style={{ display: 'none' }}>
-          {isCarouselVisible && currentImages.map((src, idx) => (
-            <img 
-              key={src} 
-              src={src} 
-              alt={`Slide ${idx + 1}`} 
-              loading="lazy" 
-              width="10" 
-              height="10"
-              onLoad={() => setImagesLoaded(prev => ({...prev, [src]: true}))}
-            />
-          ))}
-        </div>
-
-        {/* Loading indicator shown until image is loaded */}
-        {!imageLoaded && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-            <div className="w-12 h-12 rounded-full border-2 border-blue-500 border-t-transparent animate-spin"></div>
+      <div className="relative overflow-hidden">
+        <div 
+          className={`carousel-slide relative h-[280px] md:h-[400px] bg-gray-200 transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+          style={{ contain: 'paint' }}
+        >
+          {/* Main visible image with <picture> for WebP support */}
+          {imageLoaded && (
+            <picture>
+              <source srcSet={currentImage.webp} type="image/webp" />
+              <img 
+                src={currentImage.jpg} 
+                alt={`Equipamento Aquablast slide ${currentIndex + 1}`}
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+                fetchPriority="high"
+                width={imageDimensions.width}
+                height={imageDimensions.height}
+              />
+            </picture>
+          )}
+          
+          {/* Loading indicator */}
+          {!imageLoaded && (
+            <div className="loading-indicator absolute inset-0 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
+            </div>
+          )}
+          
+          {/* Hidden preload container */}
+          <div style={{ display: 'none' }}>
+            {isCarouselVisible && currentImages.map((paths, idx) => (
+              // Only preload next few images, not all of them at once
+              (idx === currentIndex || idx === (currentIndex + 1) % currentImages.length || idx === (currentIndex + 2) % currentImages.length) && (
+                <picture key={paths.jpg}>
+                  <source srcSet={paths.webp} type="image/webp" />
+                  <img 
+                    src={paths.jpg} 
+                    alt={`Preload ${idx + 1}`} 
+                    loading="lazy" 
+                    width="10" 
+                    height="10"
+                    onLoad={() => setImagesLoaded(prev => ({...prev, [idx === currentIndex ? paths.webp : paths.jpg]: true}))}
+                  />
+                </picture>
+              )
+            ))}
           </div>
-        )}
+        </div>
         
-        <div className="carousel-overlay"></div>
-        
-        {/* Botões de navegação */}
+        {/* Navigation buttons */}
         <button 
-          className="carousel-nav-button left-1 sm:left-3" 
+          className="carousel-nav-button left-2 sm:left-4" 
           aria-label="Previous slide"
           onClick={prevSlide}
         >
@@ -354,7 +459,7 @@ const Carousel = () => {
           </svg>
         </button>
         <button 
-          className="carousel-nav-button right-1 sm:right-3" 
+          className="carousel-nav-button right-2 sm:right-4" 
           aria-label="Next slide"
           onClick={nextSlide}
         >
@@ -364,13 +469,13 @@ const Carousel = () => {
         </button>
       </div>
 
-      {/* Indicadores de navegação */}
+      {/* Navigation indicators */}
       {showIndicators && (
-        <div className="carousel-dots absolute bottom-2.5 sm:bottom-4 left-0 right-0 z-20 flex justify-center gap-2 sm:gap-3">
-          {images.map((_, index) => (
+        <div className="carousel-dots pt-3 pb-2 flex justify-center gap-2 sm:gap-3">
+          {imageNames.map((_, index) => (
             <button 
               key={index} 
-              className={`carousel-nav-dot ${currentIndex === index ? 'bg-[#EF4444]' : 'bg-white/70 hover:bg-[#EF4444]/70'}`} 
+              className={`carousel-nav-dot ${currentIndex === index ? 'bg-[#EF4444]' : 'bg-gray-300 hover:bg-[#EF4444]/70'}`} 
               aria-label={`Go to slide ${index + 1}`}
               aria-current={currentIndex === index ? 'true' : 'false'}
               onClick={() => setCurrentIndex(index)}
