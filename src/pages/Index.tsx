@@ -156,8 +156,7 @@ const Index = () => {
           };
           
           // Prefetch in the correct dependency order
-          findAndPrefetchScript('vendor-react-core');
-          findAndPrefetchScript('vendor-react-dom');
+          findAndPrefetchScript('react');
           findAndPrefetchScript('vendor-ui');
           findAndPrefetchScript('components');
         }
@@ -185,15 +184,17 @@ const Index = () => {
         observer.observe({ type: 'largest-contentful-paint', buffered: true });
       } catch (e) {
         // Fallback if PerformanceObserver fails
-        window.addEventListener('load', lcpComplete);
+        (window as Window).addEventListener('load', lcpComplete);
       }
     } else {
       // Fallback for older browsers
-      window.addEventListener('load', lcpComplete);
+      (window as Window).addEventListener('load', lcpComplete);
     }
     
+    // Cleanup event listener
     return () => {
-      window.removeEventListener('load', lcpComplete);
+      // Type assertion to avoid TS error
+      (window as Window).removeEventListener('load', lcpComplete);
     };
   }, []);
 

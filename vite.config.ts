@@ -19,7 +19,7 @@ const replaceHashPlaceholders: Plugin = {
       const chunks = Object.keys(ctx.bundle || {});
       
       // Replace each placeholder with the actual filename
-      ['vendor-react-core', 'vendor-react-dom', 'vendor-ui', 'lcp'].forEach(chunkName => {
+      ['react', 'vendor-ui', 'lcp', 'index'].forEach(chunkName => {
         const actualChunk = chunks.find(chunk => 
           chunk.includes(`${chunkName}-`) && chunk.endsWith('.js')
         );
@@ -151,24 +151,31 @@ export default defineConfig(({ mode }) => ({
           if (id.includes('src/components/Hero.tsx')) {
             return 'lcp';
           }
-          // Create a vendor chunk - ensure React is loaded before dependencies
+          
+          // Create a vendor chunk with proper dependency order
           if (id.includes('node_modules')) {
-            // React core must be first
-            if (id.includes('react/') || id.includes('react/jsx-runtime') || id.includes('react/jsx-dev-runtime')) {
-              return 'vendor-react-core';
+            // React and React dependencies must load first and in a single chunk
+            // This ensures createContext and other React APIs are available
+            if (id.includes('react') || 
+                id.includes('scheduler') || 
+                id.includes('object-assign') ||
+                id.includes('use-sync-external-store')) {
+              return 'react';
             }
-            // React DOM and router 
-            if (id.includes('react-dom') || id.includes('react-router-dom')) {
-              return 'vendor-react-dom';
-            }
-            // UI libraries that depend on React context
-            if (id.includes('@radix-ui') || id.includes('sonner') || id.includes('lucide') || 
-                id.includes('vaul') || id.includes('cmdk')) {
+            
+            // UI libraries that depend on React
+            if (id.includes('@radix-ui') || 
+                id.includes('sonner') || 
+                id.includes('lucide') || 
+                id.includes('vaul') || 
+                id.includes('cmdk')) {
               return 'vendor-ui';
             }
+            
             // Other vendor dependencies
             return 'vendor';
           }
+          
           // Create a chunk for non-LCP components that can be loaded later
           if (id.includes('src/components') && 
               !id.includes('Hero') && 
