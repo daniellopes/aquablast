@@ -5,6 +5,36 @@ import { componentTagger } from "lovable-tagger";
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
 import viteImagemin from 'vite-plugin-imagemin';
+import { Plugin } from 'vite';
+
+// Create a plugin to replace placeholder hashes with actual hashes
+const replaceHashPlaceholders: Plugin = {
+  name: 'replace-hash-placeholders',
+  enforce: 'post',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, ctx) {
+      // Extract actual chunk names from manifest
+      const chunks = Object.keys(ctx.bundle || {});
+      
+      // Replace each placeholder with the actual filename
+      ['vendor-react-core', 'vendor-react-dom', 'vendor-ui', 'lcp'].forEach(chunkName => {
+        const actualChunk = chunks.find(chunk => 
+          chunk.includes(`${chunkName}-`) && chunk.endsWith('.js')
+        );
+        
+        if (actualChunk) {
+          const actualPath = `/assets/js/${path.basename(actualChunk)}`;
+          const placeholderRegex = new RegExp(`\\/assets\\/js\\/${chunkName}-\\[hash\\]\\.js`, 'g');
+          html = html.replace(placeholderRegex, actualPath);
+        }
+      });
+      
+      return html;
+    }
+  }
+};
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -102,6 +132,7 @@ export default defineConfig(({ mode }) => ({
     }),
     mode === 'development' &&
     componentTagger(),
+    replaceHashPlaceholders,
   ].filter(Boolean),
   resolve: {
     alias: {
@@ -120,18 +151,22 @@ export default defineConfig(({ mode }) => ({
           if (id.includes('src/components/Hero.tsx')) {
             return 'lcp';
           }
-          // Create a vendor chunk
+          // Create a vendor chunk - ensure React is loaded before dependencies
           if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
-              return 'vendor-react';
+            // React core must be first
+            if (id.includes('react/') || id.includes('react/jsx-runtime') || id.includes('react/jsx-dev-runtime')) {
+              return 'vendor-react-core';
             }
-            // Fix vendor-ui chunk to prevent reference errors
-            if (id.includes('@radix-ui')) {
-              return 'vendor-ui-radix';
+            // React DOM and router 
+            if (id.includes('react-dom') || id.includes('react-router-dom')) {
+              return 'vendor-react-dom';
             }
-            if (id.includes('sonner') || id.includes('lucide')) {
-              return 'vendor-ui-others';
+            // UI libraries that depend on React context
+            if (id.includes('@radix-ui') || id.includes('sonner') || id.includes('lucide') || 
+                id.includes('vaul') || id.includes('cmdk')) {
+              return 'vendor-ui';
             }
+            // Other vendor dependencies
             return 'vendor';
           }
           // Create a chunk for non-LCP components that can be loaded later

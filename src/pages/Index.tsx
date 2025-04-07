@@ -140,9 +140,26 @@ const Index = () => {
           document.head.appendChild(link);
         };
         
-        // Prefetch non-LCP components
+        // Prefetch non-LCP components in the correct order
         if (import.meta.env.PROD) {
-          prefetchLink('/assets/js/components-[hash].js');
+          // Find script tags in the document that match our chunk names
+          const findAndPrefetchScript = (chunkNamePattern: string) => {
+            // Look for script tags in the document
+            const scripts = document.querySelectorAll('script[src]');
+            for (const script of Array.from(scripts)) {
+              const src = script.getAttribute('src');
+              if (src && src.includes(chunkNamePattern)) {
+                prefetchLink(src);
+                break;
+              }
+            }
+          };
+          
+          // Prefetch in the correct dependency order
+          findAndPrefetchScript('vendor-react-core');
+          findAndPrefetchScript('vendor-react-dom');
+          findAndPrefetchScript('vendor-ui');
+          findAndPrefetchScript('components');
         }
       };
       
