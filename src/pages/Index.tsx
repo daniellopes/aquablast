@@ -157,7 +157,9 @@ const Index = () => {
           
           // Prefetch in the correct dependency order
           findAndPrefetchScript('react');
-          findAndPrefetchScript('vendor-ui');
+          findAndPrefetchScript('react-primitives');
+          findAndPrefetchScript('radix-ui');
+          findAndPrefetchScript('ui-libs');
           findAndPrefetchScript('components');
         }
       };

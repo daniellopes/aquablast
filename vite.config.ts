@@ -19,7 +19,7 @@ const replaceHashPlaceholders: Plugin = {
       const chunks = Object.keys(ctx.bundle || {});
       
       // Replace each placeholder with the actual filename
-      ['react', 'vendor-ui', 'lcp', 'index'].forEach(chunkName => {
+      ['react', 'react-primitives', 'radix-ui', 'ui-libs', 'lcp', 'index'].forEach(chunkName => {
         const actualChunk = chunks.find(chunk => 
           chunk.includes(`${chunkName}-`) && chunk.endsWith('.js')
         );
@@ -163,13 +163,24 @@ export default defineConfig(({ mode }) => ({
               return 'react';
             }
             
-            // UI libraries that depend on React
-            if (id.includes('@radix-ui') || 
-                id.includes('sonner') || 
+            // Split UI libraries to avoid initialization order problems
+            if (id.includes('@radix-ui')) {
+              // Process radix-ui separately
+              if (id.includes('@radix-ui/react-slot') || 
+                  id.includes('@radix-ui/react-use-callback-ref') ||
+                  id.includes('@radix-ui/react-compose-refs')) {
+                // Basic primitives go with React
+                return 'react-primitives';
+              }
+              return 'radix-ui';
+            }
+            
+            // Other UI dependencies
+            if (id.includes('sonner') || 
                 id.includes('lucide') || 
                 id.includes('vaul') || 
                 id.includes('cmdk')) {
-              return 'vendor-ui';
+              return 'ui-libs';
             }
             
             // Other vendor dependencies
