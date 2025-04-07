@@ -5,36 +5,6 @@ import { componentTagger } from "lovable-tagger";
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
 import viteImagemin from 'vite-plugin-imagemin';
-import { Plugin } from 'vite';
-
-// Create a plugin to replace placeholder hashes with actual hashes
-const replaceHashPlaceholders: Plugin = {
-  name: 'replace-hash-placeholders',
-  enforce: 'post',
-  apply: 'build',
-  transformIndexHtml: {
-    order: 'post',
-    handler(html, ctx) {
-      // Extract actual chunk names from manifest
-      const chunks = Object.keys(ctx.bundle || {});
-      
-      // Replace each placeholder with the actual filename
-      ['react', 'react-primitives', 'radix-ui', 'ui-libs', 'lcp', 'index'].forEach(chunkName => {
-        const actualChunk = chunks.find(chunk => 
-          chunk.includes(`${chunkName}-`) && chunk.endsWith('.js')
-        );
-        
-        if (actualChunk) {
-          const actualPath = `/assets/js/${path.basename(actualChunk)}`;
-          const placeholderRegex = new RegExp(`\\/assets\\/js\\/${chunkName}-\\[hash\\]\\.js`, 'g');
-          html = html.replace(placeholderRegex, actualPath);
-        }
-      });
-      
-      return html;
-    }
-  }
-};
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -132,7 +102,6 @@ export default defineConfig(({ mode }) => ({
     }),
     mode === 'development' &&
     componentTagger(),
-    replaceHashPlaceholders,
   ].filter(Boolean),
   resolve: {
     alias: {

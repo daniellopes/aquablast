@@ -13,13 +13,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <!-- Preload critical JavaScript modules in the correct order -->
-    <link rel="modulepreload" href="/assets/js/react-[hash].js" />
-    <link rel="modulepreload" href="/assets/js/react-primitives-[hash].js" />
-    <link rel="modulepreload" href="/assets/js/radix-ui-[hash].js" />
-    <link rel="modulepreload" href="/assets/js/ui-libs-[hash].js" />
-    <link rel="modulepreload" href="/assets/js/lcp-[hash].js" />
-    <link rel="modulepreload" href="/assets/js/index-[hash].js" />
+    <!-- Script to dynamically add modulepreloads -->
+    <script>
+      (function() {
+        // Find script tags with common chunk names and preload them
+        function preloadScripts() {
+          setTimeout(() => {
+            const scriptSrcs = Array.from(document.querySelectorAll('script[src]'))
+              .map(script => script.getAttribute('src'))
+              .filter(Boolean);
+            
+            // Preload chunks in the right order
+            ['react', 'radix', 'ui-libs', 'lcp'].forEach(chunkName => {
+              const scriptSrc = scriptSrcs.find(src => src.includes(chunkName));
+              if (scriptSrc) {
+                const preloadLink = document.createElement('link');
+                preloadLink.rel = 'modulepreload';
+                preloadLink.href = scriptSrc;
+                document.head.appendChild(preloadLink);
+              }
+            });
+          }, 0);
+        }
+        
+        // Run immediately and also after window load when all scripts are in the DOM
+        preloadScripts();
+        window.addEventListener('load', preloadScripts);
+      })();
+    </script>
     
     <!-- Critical CSS inlined to prevent render-blocking -->
     <style>

@@ -133,6 +133,11 @@ const Index = () => {
       const prefetchSections = () => {
         // Create hidden links to prefetch the JS chunks
         const prefetchLink = (href: string) => {
+          // Check if we already have this link
+          if (document.querySelector(`link[rel="prefetch"][href="${href}"]`)) {
+            return;
+          }
+          
           const link = document.createElement('link');
           link.rel = 'prefetch';
           link.href = href;
@@ -140,27 +145,18 @@ const Index = () => {
           document.head.appendChild(link);
         };
         
-        // Prefetch non-LCP components in the correct order
+        // Prefetch components script
         if (import.meta.env.PROD) {
-          // Find script tags in the document that match our chunk names
-          const findAndPrefetchScript = (chunkNamePattern: string) => {
-            // Look for script tags in the document
-            const scripts = document.querySelectorAll('script[src]');
-            for (const script of Array.from(scripts)) {
-              const src = script.getAttribute('src');
-              if (src && src.includes(chunkNamePattern)) {
-                prefetchLink(src);
-                break;
-              }
+          // Find all scripts in the document
+          const scripts = document.querySelectorAll('script[src]');
+          for (const script of Array.from(scripts)) {
+            const src = script.getAttribute('src') || '';
+            // Prefetch the components chunk specifically
+            if (src.includes('components-')) {
+              prefetchLink(src);
+              break;
             }
-          };
-          
-          // Prefetch in the correct dependency order
-          findAndPrefetchScript('react');
-          findAndPrefetchScript('react-primitives');
-          findAndPrefetchScript('radix-ui');
-          findAndPrefetchScript('ui-libs');
-          findAndPrefetchScript('components');
+          }
         }
       };
       
