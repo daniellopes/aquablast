@@ -213,6 +213,8 @@
         if ('performance' in window && 'measure' in performance) {
           window.addEventListener('load', () => {
             setTimeout(() => {
+              // Add the missing 'load' mark before measuring
+              performance.mark('load');
               // Create a measure between splash and app load
               performance.measure('splash-to-app-load', 'first-content-visible', 'load');
             }, 0);

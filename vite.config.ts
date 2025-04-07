@@ -125,8 +125,12 @@ export default defineConfig(({ mode }) => ({
             if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
               return 'vendor-react';
             }
-            if (id.includes('@radix-ui') || id.includes('sonner') || id.includes('lucide')) {
-              return 'vendor-ui';
+            // Fix vendor-ui chunk to prevent reference errors
+            if (id.includes('@radix-ui')) {
+              return 'vendor-ui-radix';
+            }
+            if (id.includes('sonner') || id.includes('lucide')) {
+              return 'vendor-ui-others';
             }
             return 'vendor';
           }
