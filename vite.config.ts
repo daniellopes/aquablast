@@ -13,7 +13,21 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
   },
   plugins: [
-    react(),
+    // React plugin is essential for React support in Vite
+    react({
+      // Use SWC for faster compilation
+      useAtYourOwnRisk_mutateSwcOptions: (options) => {
+        options.jsc = options.jsc || {};
+        options.jsc.transform = options.jsc.transform || {};
+        options.jsc.transform.react = {
+          runtime: 'automatic',
+          development: mode === 'development',
+          refresh: true
+        };
+      },
+      // Set development target
+      devTarget: "es2020"
+    }),
     ViteImageOptimizer({
       png: {
         quality: 80,
@@ -107,6 +121,7 @@ export default defineConfig(({ mode }) => ({
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
+    extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json'] // Ensure React file extensions are supported
   },
   build: {
     target: 'es2015',
@@ -121,38 +136,8 @@ export default defineConfig(({ mode }) => ({
             return 'lcp';
           }
           
-          // Create a vendor chunk with proper dependency order
+          // Put ALL node_modules in a single vendor chunk to avoid any initialization order issues
           if (id.includes('node_modules')) {
-            // React and React dependencies must load first and in a single chunk
-            // This ensures createContext and other React APIs are available
-            if (id.includes('react') || 
-                id.includes('scheduler') || 
-                id.includes('object-assign') ||
-                id.includes('use-sync-external-store')) {
-              return 'react';
-            }
-            
-            // Split UI libraries to avoid initialization order problems
-            if (id.includes('@radix-ui')) {
-              // Process radix-ui separately
-              if (id.includes('@radix-ui/react-slot') || 
-                  id.includes('@radix-ui/react-use-callback-ref') ||
-                  id.includes('@radix-ui/react-compose-refs')) {
-                // Basic primitives go with React
-                return 'react-primitives';
-              }
-              return 'radix-ui';
-            }
-            
-            // Other UI dependencies
-            if (id.includes('sonner') || 
-                id.includes('lucide') || 
-                id.includes('vaul') || 
-                id.includes('cmdk')) {
-              return 'ui-libs';
-            }
-            
-            // Other vendor dependencies
             return 'vendor';
           }
           
@@ -161,6 +146,11 @@ export default defineConfig(({ mode }) => ({
               !id.includes('Hero') && 
               !id.includes('Navbar')) {
             return 'components';
+          }
+          
+          // Ensure context providers are loaded early
+          if (id.includes('src/context') || id.includes('src/providers')) {
+            return 'context';
           }
         },
         chunkFileNames: 'assets/js/[name]-[hash].js',

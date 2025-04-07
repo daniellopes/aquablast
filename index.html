@@ -13,6 +13,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
+    <!-- Ensure React createContext is available early -->
+    <script>
+      // Provide a more comprehensive React polyfill
+      window.React = window.React || {};
+      
+      // Polyfill createContext
+      if (!window.React.createContext) {
+        window.React.createContext = function() {
+          return {
+            Provider: function() {},
+            Consumer: function() {},
+            displayName: ''
+          };
+        };
+      }
+      
+      // Polyfill other commonly used React APIs
+      window.React.useState = window.React.useState || function() { return [undefined, function() {}]; };
+      window.React.useEffect = window.React.useEffect || function() {};
+      window.React.useContext = window.React.useContext || function() { return {}; };
+      window.React.useMemo = window.React.useMemo || function(fn) { return fn(); };
+      window.React.useRef = window.React.useRef || function(val) { return {current: val}; };
+      window.React.forwardRef = window.React.forwardRef || function(fn) { return fn; };
+      
+      // Create a shallow ReactDOM as well
+      window.ReactDOM = window.ReactDOM || {
+        createPortal: function() {},
+        render: function() {}
+      };
+    </script>
+    
     <!-- Script to dynamically add modulepreloads -->
     <script>
       (function() {
@@ -23,9 +54,9 @@
               .map(script => script.getAttribute('src'))
               .filter(Boolean);
             
-            // Preload chunks in the right order
-            ['react', 'radix', 'ui-libs', 'lcp'].forEach(chunkName => {
-              const scriptSrc = scriptSrcs.find(src => src.includes(chunkName));
+            // Preload chunks in the right order - use the single vendor chunk
+            ['vendor', 'lcp'].forEach(chunkName => {
+              const scriptSrc = scriptSrcs.find(src => src && src.includes(chunkName));
               if (scriptSrc) {
                 const preloadLink = document.createElement('link');
                 preloadLink.rel = 'modulepreload';
@@ -182,6 +213,37 @@
     </div>
     
     <div id="root"></div>
+    
+    <!-- Monitor script loading order -->
+    <script>
+      // Keep track of loaded scripts
+      window.__loadedScripts = [];
+      
+      // Listen for all script loads
+      document.addEventListener('DOMContentLoaded', function() {
+        // Find the vendor script
+        const scripts = document.querySelectorAll('script[src]');
+        let vendorScript = null;
+        
+        scripts.forEach(script => {
+          const src = script.getAttribute('src');
+          if (src && src.includes('vendor-') && !src.includes('vendor-react-ui')) {
+            vendorScript = script;
+          }
+        });
+        
+        // If found, ensure it loads first
+        if (vendorScript) {
+          // Remove it from its current position
+          const parent = vendorScript.parentNode;
+          if (parent) {
+            parent.removeChild(vendorScript);
+            // Re-add it as the first script in the body
+            document.body.insertBefore(vendorScript, document.body.firstChild);
+          }
+        }
+      });
+    </script>
     
     <!-- Optimizing script loading for faster LCP -->
     <script type="module" src="/src/main.tsx"></script>

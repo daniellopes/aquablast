@@ -9,13 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "optimize-images": "node scripts/optimize-images.js",
-    "mcp:start": "node puppeteer/mcp/start-server.js",
-    "mcp:stop": "node puppeteer/mcp/stop-server.js",
-    "puppeteer:example:basic": "node puppeteer/examples/basic-example.js",
-    "puppeteer:example:debug": "node puppeteer/examples/debug-example.js",
-    "puppeteer:example:mcp": "node puppeteer/examples/mcp-example.js",
-    "puppeteer:example:integration": "node puppeteer/examples/integration-example.js"
+    "optimize-images": "node scripts/optimize-images.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
