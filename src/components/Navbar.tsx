@@ -11,6 +11,7 @@ const Navbar = () => {
     { label: 'Sobre', href: '#about' },
     { label: 'Produtos', href: '#products' },
     { label: 'Serviços', href: '#services' },
+    { label: 'Galeria', href: '#galery' },
     { label: 'Contato', href: '#contact' },
   ];
 

@@ -1,6 +1,7 @@
 import { useEffect, useCallback, lazy, Suspense, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
+import GallerySection from '@/components/GallerySection';
 // Import non-critical components using lazy loading
 const ProductsSection = lazy(() => import('../components/ProductsSection'));
 const AboutSection = lazy(() => import('../components/AboutSection'));
@@ -19,15 +20,15 @@ const Index = () => {
     services: false,
     contact: false
   });
-  
+
   // Memoize the event handler to prevent recreating it on every render
   const handleSmoothScroll = useCallback((e: Event) => {
     e.preventDefault();
-    
+
     const target = e.currentTarget as HTMLAnchorElement;
     const targetId = target.getAttribute('href');
     if (!targetId) return;
-    
+
     document.querySelector(targetId)?.scrollIntoView({
       behavior: 'smooth'
     });
@@ -39,7 +40,7 @@ const Index = () => {
     const handleDocumentClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const anchor = target.closest('a[href^="#"]');
-      
+
       if (anchor) {
         e.preventDefault();
         const targetId = anchor.getAttribute('href');
@@ -56,10 +57,10 @@ const Index = () => {
         }
       }
     };
-    
+
     // Add passive listeners for better performance
     document.addEventListener('click', handleDocumentClick, { passive: false });
-    
+
     return () => {
       document.removeEventListener('click', handleDocumentClick);
     };
@@ -80,19 +81,19 @@ const Index = () => {
 
     // Call this once Hero is loaded and rendered
     setTimeout(hideSplash, 500);
-    
+
     // Set up intersection observer for lazy sections
     const observerOptions = {
       rootMargin: '200px', // Load when within 200px of viewport
       threshold: 0.1
     };
-    
+
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         // When section is approaching viewport, mark it for loading
         if (entry.isIntersecting) {
           const sectionId = entry.target.id;
-          
+
           if (sectionId === 'about') {
             setVisibleSections(prev => ({ ...prev, about: true }));
           } else if (sectionId === 'products') {
@@ -102,19 +103,19 @@ const Index = () => {
           } else if (sectionId === 'contact') {
             setVisibleSections(prev => ({ ...prev, contact: true }));
           }
-          
+
           // Stop observing this section
           sectionObserver.unobserve(entry.target);
         }
       });
     }, observerOptions);
-    
+
     // Add section placeholders to be observed
     const sectionPlaceholders = document.querySelectorAll('.section-placeholder');
     sectionPlaceholders.forEach(section => {
       sectionObserver.observe(section);
     });
-    
+
     return () => {
       sectionObserver.disconnect();
     };
@@ -128,7 +129,7 @@ const Index = () => {
       if ('performance' in window && 'mark' in performance) {
         performance.mark('lcp-complete');
       }
-      
+
       // Schedule prefetching of other sections
       const prefetchSections = () => {
         // Create hidden links to prefetch the JS chunks
@@ -137,14 +138,14 @@ const Index = () => {
           if (document.querySelector(`link[rel="prefetch"][href="${href}"]`)) {
             return;
           }
-          
+
           const link = document.createElement('link');
           link.rel = 'prefetch';
           link.href = href;
           link.as = 'script';
           document.head.appendChild(link);
         };
-        
+
         // Prefetch components script
         if (import.meta.env.PROD) {
           // Find all scripts in the document
@@ -159,7 +160,7 @@ const Index = () => {
           }
         }
       };
-      
+
       // Use requestIdleCallback or setTimeout as fallback
       if ('requestIdleCallback' in window) {
         (window as Window & typeof globalThis & { requestIdleCallback: (callback: () => void, options?: { timeout: number }) => void })
@@ -168,7 +169,7 @@ const Index = () => {
         setTimeout(prefetchSections, 2000);
       }
     };
-    
+
     // Listen for LCP event or fallback to load event
     if ('PerformanceObserver' in window) {
       try {
@@ -188,7 +189,7 @@ const Index = () => {
       // Fallback for older browsers
       (window as Window).addEventListener('load', lcpComplete);
     }
-    
+
     // Cleanup event listener
     return () => {
       // Type assertion to avoid TS error
@@ -202,7 +203,7 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
-        
+
         {/* Section placeholders for intersection observer */}
         <div id="about" className="section-placeholder"></div>
         {/* Load About section only when needed or when explicitly triggered */}
@@ -211,29 +212,29 @@ const Index = () => {
             <AboutSection />
           </Suspense>
         )}
-        
+
         <div id="products" className="section-placeholder"></div>
         {visibleSections.products && (
           <Suspense fallback={<LoadingFallback />}>
             <ProductsSection />
           </Suspense>
         )}
-        
+
         <div id="services" className="section-placeholder"></div>
         {visibleSections.services && (
           <Suspense fallback={<LoadingFallback />}>
             <ServicesSection />
           </Suspense>
         )}
-        
+        <div id="galery"><GallerySection /></div>
         <div id="contact" className="section-placeholder"></div>
         {visibleSections.contact && (
           <Suspense fallback={<LoadingFallback />}>
             <ContactSection />
           </Suspense>
         )}
+
       </main>
-      
       <Suspense fallback={<LoadingFallback />}>
         <Footer />
       </Suspense>

@@ -40,7 +40,7 @@ const ProductsSection = () => {
       id: 1,
       name: "Hidrojateadora AQ-5000",
       description: "Equipamento de hidrojateamento ajustável para diversos tipos de limpeza, com controle de pressão e adaptação para diferentes abrasivos.",
-      image: "cabine.jpg",
+      image: "cabin.jpg",
       features: ["Controle de pressão", "Ajuste de abrasivos", "Cabine durável", "Baixo consumo"]
     },
     {
@@ -54,7 +54,7 @@ const ProductsSection = () => {
       id: 3,
       name: "Sistema Portátil AQ-1000",
       description: "Equipamento compacto para hidrojateamento com alta eficiência e facilidade de transporte, adaptável a diferentes ambientes de trabalho.",
-      image: "jato2.jpg",
+      image: "portatil.jpg",
       features: ["Compacto e leve", "Fácil transporte", "Controle de pressão", "Múltiplos bicos"]
     }
   ];
@@ -131,7 +131,7 @@ const ProductsSection = () => {
             </div>
             <div className="rounded-xl overflow-hidden shadow-md mt-4 md:mt-0">
               <img 
-                src="blastcabin.jpg" 
+                src="cabin2.jpg" 
                 alt="Hidrojateamento Aquablast em ação" 
                 className="w-full h-full object-cover"
               />

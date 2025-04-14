@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GalleryImage, galleryImages } from '../data/galleryData';
 
 const GallerySection = () => {
@@ -10,6 +10,20 @@ const GallerySection = () => {
   const indexOfLastImage = currentPage * imagesPerPage;
   const indexOfFirstImage = indexOfLastImage - imagesPerPage;
   const currentImages = galleryImages.slice(indexOfFirstImage, indexOfLastImage);
+
+  const handleNextImage = () => {
+    if (!selectedImage) return;
+    const currentIndex = galleryImages.findIndex(img => img.id === selectedImage.id);
+    const nextIndex = (currentIndex + 1) % galleryImages.length;
+    setSelectedImage(galleryImages[nextIndex]);
+  };
+
+  const handlePrevImage = () => {
+    if (!selectedImage) return;
+    const currentIndex = galleryImages.findIndex(img => img.id === selectedImage.id);
+    const prevIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+    setSelectedImage(galleryImages[prevIndex]);
+  };
 
   return (
     <section id="galeria" className="py-24 px-6 bg-slate-50">
@@ -67,21 +81,46 @@ const GallerySection = () => {
 
         {/* Modal de Imagem */}
         {selectedImage && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4 sm:p-6">
+            {/* Botão Fechar */}
             <button
-              className="absolute top-4 right-4 text-white hover:text-gray-300"
+              className="absolute top-2 right-2 sm:top-4 sm:right-4 text-white hover:text-gray-300 z-10 p-2 rounded-full bg-black/50 hover:bg-black/70 transition-colors"
               onClick={() => setSelectedImage(null)}
+              aria-label="Fechar imagem"
             >
-              <X size={32} />
+              <X size={24} className="sm:w-8 sm:h-8" />
             </button>
-            <div className="relative w-full max-w-6xl h-[80vh] mx-4 flex items-center justify-center">
+            
+            {/* Botão Anterior */}
+            <button
+              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 p-1.5 sm:p-2 rounded-full bg-black/50 hover:bg-black/70 transition-colors z-10"
+              onClick={handlePrevImage}
+              aria-label="Imagem anterior"
+            >
+              <ChevronLeft size={28} className="sm:w-10 sm:h-10" />
+            </button>
+
+            {/* Botão Próximo */}
+            <button
+              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 p-1.5 sm:p-2 rounded-full bg-black/50 hover:bg-black/70 transition-colors z-10"
+              onClick={handleNextImage}
+              aria-label="Próxima imagem"
+            >
+              <ChevronRight size={28} className="sm:w-10 sm:h-10" />
+            </button>
+
+            {/* Container da Imagem */}
+            <div className="relative w-full h-full max-w-6xl max-h-[90vh] flex items-center justify-center">
               <img
                 src={selectedImage.src}
                 alt={selectedImage.alt}
                 className="max-w-full max-h-full object-contain"
               />
-              <div className="absolute bottom-4 left-4 right-4 text-center">
-                <p className="text-white text-lg">{selectedImage.alt}</p>
+              {/* Legenda da Imagem */}
+              <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 text-center">
+                <p className="text-white text-sm sm:text-base md:text-lg bg-black/50 px-3 py-1.5 rounded-md inline-block">
+                  {selectedImage.alt}
+                </p>
               </div>
             </div>
           </div>
