@@ -178,7 +178,6 @@ export default defineConfig(({ mode }) => ({
     modulePreload: {
       polyfill: true,
     },
-    // Lower the first byte time by improving compression
-    chunkSizeWarningLimit: 800, // Lower from default to encourage smaller chunks
+    chunkSizeWarningLimit: 800,
   },
 }));
