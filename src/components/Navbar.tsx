@@ -71,7 +71,7 @@ const Navbar = () => {
           <div className="flex items-center justify-center px-4 h-16">
             <a href="#hero" className="flex items-center logo-container max-w-[200px]">
               <img 
-                src="/aquablast-logo.png" 
+                src="/logos/aquablast-logo.png" 
                 alt="Aquablast Logo" 
                 className="w-auto transition-all duration-300 brightness-0 invert"
               />
@@ -107,7 +107,7 @@ const Navbar = () => {
           <div className="h-14 flex items-center">
             <a href="#hero" className="flex items-center logo-container max-w-[180px]">
               <img 
-                src="/aquablast-logo.png" 
+                src="/logos/aquablast-logo.png" 
                 alt="Aquablast Logo" 
                 className="h-10 max-h-full w-auto transition-all duration-300 brightness-0 invert"
               />
@@ -135,7 +135,7 @@ const Navbar = () => {
             <div className="h-14 flex items-center justify-center">
               <div className="max-w-[180px] mx-auto">
                 <img 
-                  src="/aquablast-logo.png" 
+                  src="logos/aquablast-logo.png" 
                   alt="Aquablast Logo" 
                   className="h-10 max-h-full w-auto transition-all duration-300 brightness-0 invert"
                 />

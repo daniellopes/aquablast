@@ -1,11 +1,26 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GalleryImage, galleryImages } from '../data/galleryData';
 
 const GallerySection = () => {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const imagesPerPage = 12;
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
+  
+  const imagesPerPage = isMobile ? 6 : 12;
+
+  useEffect(() => {
+    const handleResize = () => {
+      const newIsMobile = window.innerWidth < 680;
+      if (newIsMobile !== isMobile) {
+        setIsMobile(newIsMobile);
+        setCurrentPage(1);
+      }
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => window.removeEventListener('resize', handleResize);
+  }, [isMobile]);
 
   const indexOfLastImage = currentPage * imagesPerPage;
   const indexOfFirstImage = indexOfLastImage - imagesPerPage;
@@ -38,7 +53,7 @@ const GallerySection = () => {
         </div>
 
         {/* Grid de Imagens */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {currentImages.map((image) => (
             <div
               key={image.id}
@@ -62,7 +77,7 @@ const GallerySection = () => {
 
         {/* Paginação */}
         {galleryImages.length > imagesPerPage && (
-          <div className="mt-12 flex justify-center gap-2">
+          <div className="mt-12 flex justify-center gap-2 flex-wrap">
             {Array.from({ length: Math.ceil(galleryImages.length / imagesPerPage) }).map((_, index) => (
               <button
                 key={index}

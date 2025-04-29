@@ -42,7 +42,7 @@ const Hero = () => {
             <div className="logo-container h-32 sm:h-48 flex items-center justify-center">
               <div className="max-w-[280px] sm:max-w-[450px] mx-auto">
                 <img 
-                  src="/aquablast-logo.png" 
+                  src="/logos/aquablast-logo.png" 
                   alt="Aquablast Logo" 
                   className="h-28 sm:h-40 md:h-44 max-h-full w-auto"
                   width="280"
@@ -96,7 +96,7 @@ const Hero = () => {
               className={cn(
                 "inline-flex items-center justify-center gap-2 w-full sm:w-auto",
                 "px-6 sm:px-8 py-3 sm:py-4 rounded-md",
-                "bg-[#EF4444] text-white font-medium text-base sm:text-lg",
+                "bg-[#2544aa] text-white font-medium text-base sm:text-lg",
                 "transition-all duration-300 ease-in-out",
                 "hover:bg-[#EF4444]/90 hover:shadow-lg",
                 "active:scale-[0.98]"
@@ -157,9 +157,9 @@ const Hero = () => {
 };
 
 const Carousel = () => {
-  // Define the base paths and extensions for our images
-  const carouselBasePath = "/carrossel/";
-  const mobileBasePath = "/carrossel-mobile/";
+  // Define o caminho base para as imagens
+  const carouselBasePath = "/gallery/";
+  const mobileBasePath = "/gallery/";
   
   // Define image names without extensions
   const imageNames = [
@@ -169,7 +169,6 @@ const Carousel = () => {
     "_DSC0160",
     "_DSC0161",
     "_DSC0162",
-    "_DSC0164",
     "_DSC0165",
     "_DSC0168",
     "_DSC0169",
@@ -189,16 +188,15 @@ const Carousel = () => {
     "_DSC0219",
   ];
 
-  // Generate image paths for WebP with JPG fallback
+  // Simplifica a função getImagePaths para retornar apenas o caminho jpg
   const getImagePaths = (basePath: string, imageName: string) => {
     return {
-      webp: `${basePath}${imageName}.webp`,
       jpg: `${basePath}${imageName}.jpg`
     };
   };
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [showIndicators, setShowIndicators] = useState(true);
+  const [showIndicators, setShowIndicators] = useState(window.innerWidth >= 650);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 650);
   const [imagesLoaded, setImagesLoaded] = useState<{[key: string]: boolean}>({});
   const [isCarouselVisible, setIsCarouselVisible] = useState(false);
@@ -265,41 +263,22 @@ const Carousel = () => {
     }
   };
 
-  // Function to load an image
-  const loadImage = (imagePaths: {webp: string, jpg: string}, isPriority: boolean = false) => {
-    // Try to load WebP first
-    const webpLoaded = imagesLoaded[imagePaths.webp] || false;
+  // Modifica a função loadImage para trabalhar apenas com jpg
+  const loadImage = (imagePaths: {jpg: string}, isPriority: boolean = false) => {
     const jpgLoaded = imagesLoaded[imagePaths.jpg] || false;
     
-    if (!webpLoaded && !jpgLoaded) {
-      // Try WebP first
-      const imgWebp = new Image();
-      imgWebp.src = imagePaths.webp;
-      imgWebp.loading = isPriority ? 'eager' : 'lazy';
-      imgWebp.fetchPriority = isPriority ? 'high' : 'low';
+    if (!jpgLoaded) {
+      const imgJpg = new Image();
+      imgJpg.src = imagePaths.jpg;
+      imgJpg.loading = isPriority ? 'eager' : 'lazy';
+      imgJpg.fetchPriority = isPriority ? 'high' : 'low';
       
-      imgWebp.onload = () => {
-        setImagesLoaded(prev => ({...prev, [imagePaths.webp]: true}));
+      imgJpg.onload = () => {
+        setImagesLoaded(prev => ({...prev, [imagePaths.jpg]: true}));
         setImageSizes(prev => ({
           ...prev, 
-          [imagePaths.webp]: {width: imgWebp.naturalWidth, height: imgWebp.naturalHeight}
+          [imagePaths.jpg]: {width: imgJpg.naturalWidth, height: imgJpg.naturalHeight}
         }));
-      };
-      
-      imgWebp.onerror = () => {
-        // Fallback to JPG if WebP fails
-        const imgJpg = new Image();
-        imgJpg.src = imagePaths.jpg;
-        imgJpg.loading = isPriority ? 'eager' : 'lazy';
-        imgJpg.fetchPriority = isPriority ? 'high' : 'low';
-        
-        imgJpg.onload = () => {
-          setImagesLoaded(prev => ({...prev, [imagePaths.jpg]: true}));
-          setImageSizes(prev => ({
-            ...prev, 
-            [imagePaths.jpg]: {width: imgJpg.naturalWidth, height: imgJpg.naturalHeight}
-          }));
-        };
       };
     }
   };
@@ -349,7 +328,7 @@ const Carousel = () => {
     const currentImages = getCurrentImagePaths();
     const currentImage = currentImages[currentIndex];
     
-    if (imagesLoaded[currentImage.webp] || imagesLoaded[currentImage.jpg]) {
+    if (imagesLoaded[currentImage.jpg]) {
       timerRef.current = window.setTimeout(nextSlide, 3000); // Change image every 3 seconds
     }
     
@@ -360,37 +339,37 @@ const Carousel = () => {
     }; 
   }, [currentIndex, isMobile, isCarouselVisible, imagesLoaded]);
 
-  // Effect to check screen width
+  // Modificar o Effect do resize
   useEffect(() => {
     const handleResize = () => {
-      const newIsMobile = window.innerWidth < 650;
+      const width = window.innerWidth;
+      const newIsMobile = width < 650;
       
-      // Only update if the mobile state has changed to prevent unnecessary renders
+      // Atualizar showIndicators imediatamente com base na largura
+      setShowIndicators(width >= 650);
+      
+      // Resto da lógica permanece igual
       if (newIsMobile !== isMobile) {
         setIsMobile(newIsMobile);
-        setShowIndicators(!newIsMobile);
-        
-        // Reset the current index to 0 when switching between mobile and desktop
         setCurrentIndex(0);
         
-        // Load the appropriate image for the new screen size
         const currentImages = getCurrentImagePaths();
         loadImage(currentImages[0], true);
       }
     };
 
-    handleResize(); // Check initial width
-    window.addEventListener('resize', handleResize, { passive: true }); // Passive listener for better performance
+    handleResize(); // Verificar largura inicial
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    return () => window.removeEventListener('resize', handleResize); // Clean up listener when unmounting
+    return () => window.removeEventListener('resize', handleResize);
   }, [isMobile]);
 
   const currentImages = getCurrentImagePaths();
   const currentImage = currentImages[currentIndex];
-  const imageLoaded = imagesLoaded[currentImage.webp] || imagesLoaded[currentImage.jpg] || false;
+  const imageLoaded = imagesLoaded[currentImage.jpg] || false;
 
   // Choose the image source based on what's loaded
-  const imageSrc = imagesLoaded[currentImage.webp] ? currentImage.webp : currentImage.jpg;
+  const imageSrc = currentImage.jpg;
   const imageDimensions = imageSizes[imageSrc] || { width: 1200, height: 800 };
 
   return (
@@ -401,23 +380,19 @@ const Carousel = () => {
       
       <div className="relative overflow-hidden">
         <div 
-          className={`carousel-slide relative h-[280px] md:h-[400px] bg-gray-200 transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+          className={`carousel-slide relative h-[750px] sm:h-[280px] md:h-[400px] bg-gray-200 transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           style={{ contain: 'paint' }}
         >
-          {/* Main visible image with <picture> for WebP support */}
           {imageLoaded && (
-            <picture>
-              <source srcSet={currentImage.webp} type="image/webp" />
-              <img 
-                src={currentImage.jpg} 
-                alt={`Equipamento Aquablast slide ${currentIndex + 1}`}
-                className="w-full h-full object-cover object-center"
-                loading="eager"
-                fetchPriority="high"
-                width={imageDimensions.width}
-                height={imageDimensions.height}
-              />
-            </picture>
+            <img 
+              src={currentImage.jpg} 
+              alt={`Equipamento Aquablast slide ${currentIndex + 1}`}
+              className="w-full h-full object-cover object-center"
+              loading="eager"
+              fetchPriority="high"
+              width={imageDimensions.width}
+              height={imageDimensions.height}
+            />
           )}
           
           {/* Loading indicator */}
@@ -432,17 +407,15 @@ const Carousel = () => {
             {isCarouselVisible && currentImages.map((paths, idx) => (
               // Only preload next few images, not all of them at once
               (idx === currentIndex || idx === (currentIndex + 1) % currentImages.length || idx === (currentIndex + 2) % currentImages.length) && (
-                <picture key={paths.jpg}>
-                  <source srcSet={paths.webp} type="image/webp" />
-                  <img 
-                    src={paths.jpg} 
-                    alt={`Preload ${idx + 1}`} 
-                    loading="lazy" 
-                    width="10" 
-                    height="10"
-                    onLoad={() => setImagesLoaded(prev => ({...prev, [idx === currentIndex ? paths.webp : paths.jpg]: true}))}
-                  />
-                </picture>
+                <img 
+                  key={paths.jpg} 
+                  src={paths.jpg} 
+                  alt={`Preload ${idx + 1}`} 
+                  loading="lazy" 
+                  width="10" 
+                  height="10"
+                  onLoad={() => setImagesLoaded(prev => ({...prev, [paths.jpg]: true}))}
+                />
               )
             ))}
           </div>

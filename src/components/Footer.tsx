@@ -13,7 +13,7 @@ const Footer = () => {
               <div className="h-14 sm:h-16 flex items-center">
                 <div className="logo-container max-w-[180px] sm:max-w-[200px]">
                   <img 
-                    src="/aquablast-logo.svg" 
+                    src="/logos/aquablast-logo.svg" 
                     alt="Aquablast Logo" 
                     className="h-12 sm:h-14 max-h-full w-auto filter brightness-0 invert"
                     style={{ objectFit: 'contain', padding: '4px 12px' }}
