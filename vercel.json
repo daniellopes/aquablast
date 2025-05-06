@@ -1,0 +1,10 @@
+{
+  "buildCommand": "NODE_OPTIONS=--max-old-space-size=3072 npm run build",
+  "installCommand": "npm ci --legacy-peer-deps",
+  "devCommand": "npm run dev",
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "env": {
+    "VERCEL_BUILD_SYSTEM_REPORT": "1"
+  }
+} 

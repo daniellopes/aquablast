@@ -4,180 +4,159 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
-import viteImagemin from 'vite-plugin-imagemin';
+import type { UserConfigExport } from 'vite';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-  },
-  plugins: [
-    // React plugin is essential for React support in Vite
-    react({
-      // Use SWC for faster compilation
-      useAtYourOwnRisk_mutateSwcOptions: (options) => {
-        options.jsc = options.jsc || {};
-        options.jsc.transform = options.jsc.transform || {};
-        options.jsc.transform.react = {
-          runtime: 'automatic',
-          development: mode === 'development',
-          refresh: true
-        };
-      },
-      // Set development target
-      devTarget: "es2020"
-    }),
-    ViteImageOptimizer({
-      png: {
-        quality: 80,
-      },
-      jpeg: {
-        quality: 80,
-      },
-      jpg: {
-        quality: 80,
-      },
-      webp: {
-        lossless: true,
-      },
-      svg: {
-        multipass: true,
-        plugins: [
-          {
-            name: 'preset-default',
-            params: {
-              overrides: {
-                removeViewBox: false,
-                cleanupNumericValues: {
-                  floatPrecision: 2,
+export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
+  const isDocker = process.env.DOCKER_BUILD === 'true';
+
+  return {
+    server: {
+      host: "::",
+      port: 8080,
+    },
+    plugins: [
+      // React plugin is essential for React support in Vite
+      react({
+        // Use SWC for faster compilation
+        useAtYourOwnRisk_mutateSwcOptions: (options: any) => {
+          options.jsc = options.jsc || {};
+          options.jsc.transform = options.jsc.transform || {};
+          options.jsc.transform.react = {
+            runtime: 'automatic',
+            development: mode === 'development',
+            refresh: true
+          };
+        },
+        // Set development target
+        devTarget: "es2020"
+      }),
+      ViteImageOptimizer({
+        png: {
+          quality: 80,
+        },
+        jpeg: {
+          quality: 80,
+        },
+        jpg: {
+          quality: 80,
+        },
+        webp: {
+          lossless: true,
+        },
+        svg: {
+          multipass: true,
+          plugins: [
+            {
+              name: 'preset-default',
+              params: {
+                overrides: {
+                  removeViewBox: false,
+                  cleanupNumericValues: {
+                    floatPrecision: 2,
+                  },
                 },
               },
             },
-          },
-          'removeDimensions',
-          'sortAttrs',
-        ],
-      },
-      logStats: true,
-    }),
-    viteImagemin({
-      gifsicle: {
-        optimizationLevel: 7,
-        interlaced: false,
-      },
-      optipng: {
-        optimizationLevel: 7,
-      },
-      mozjpeg: {
-        quality: 80,
-      },
-      pngquant: {
-        quality: [0.8, 0.9],
-        speed: 4,
-      },
-      svgo: {
-        plugins: [
-          {
-            name: 'removeViewBox',
-            active: false,
-          },
-          {
-            name: 'removeEmptyAttrs',
-            active: false,
-          },
-        ],
-      },
-      webp: {
-        quality: 80,
-        method: 6,
-      },
-      verbose: true,
-    }),
-    createSvgIconsPlugin({
-      // Specify the icon folder to be cached
-      iconDirs: [path.resolve(process.cwd(), 'public')],
-      // Specify symbolId format
-      symbolId: 'icon-[name]',
-      // Optimize SVGs
-      svgoOptions: {
-        plugins: [
-          {
-            name: 'preset-default',
-            params: {
-              overrides: {
-                removeViewBox: false
+            'removeDimensions',
+            'sortAttrs',
+          ],
+        },
+        logStats: true,
+      }),
+      createSvgIconsPlugin({
+        // Specify the icon folder to be cached
+        iconDirs: [path.resolve(process.cwd(), 'public')],
+        // Specify symbolId format
+        symbolId: 'icon-[name]',
+        // Optimize SVGs
+        svgoOptions: {
+          plugins: [
+            {
+              name: 'preset-default',
+              params: {
+                overrides: {
+                  removeViewBox: false
+                }
               }
+            },
+            'removeDimensions'
+          ]
+        }
+      }),
+      mode === 'development' &&
+      componentTagger(),
+    ].filter(Boolean),
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./src"),
+      },
+      extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json'] // Ensure React file extensions are supported
+    },
+    build: {
+      target: 'es2015',
+      cssMinify: 'lightningcss',
+      cssCodeSplit: true,
+      reportCompressedSize: true,
+      outDir: 'dist',
+      emptyOutDir: true,
+      sourcemap: mode === 'development',
+      minify: 'esbuild',
+      rollupOptions: {
+        output: {
+          manualChunks: (id) => {
+            // Create specific chunk for Hero component as it contains LCP
+            if (id.includes('src/components/Hero.tsx')) {
+              return 'lcp';
+            }
+            
+            // Split node_modules into smaller chunks
+            if (id.includes('node_modules')) {
+              if (id.includes('react') || id.includes('react-dom')) {
+                return 'vendor-react';
+              }
+              if (id.includes('@radix-ui')) {
+                return 'vendor-radix';
+              }
+              return 'vendor';
+            }
+            
+            // Create a chunk for non-LCP components that can be loaded later
+            if (id.includes('src/components') && 
+                !id.includes('Hero') && 
+                !id.includes('Navbar')) {
+              return 'components';
+            }
+            
+            // Ensure context providers are loaded early
+            if (id.includes('src/context') || id.includes('src/providers')) {
+              return 'context';
             }
           },
-          'removeDimensions'
-        ]
-      }
-    }),
-    mode === 'development' &&
-    componentTagger(),
-  ].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-    extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json'] // Ensure React file extensions are supported
-  },
-  build: {
-    target: 'es2015',
-    cssMinify: 'lightningcss',
-    cssCodeSplit: true,
-    reportCompressedSize: true,
-    rollupOptions: {
-      output: {
-        manualChunks: (id) => {
-          // Create specific chunk for Hero component as it contains LCP
-          if (id.includes('src/components/Hero.tsx')) {
-            return 'lcp';
-          }
-          
-          // Put ALL node_modules in a single vendor chunk to avoid any initialization order issues
-          if (id.includes('node_modules')) {
-            return 'vendor';
-          }
-          
-          // Create a chunk for non-LCP components that can be loaded later
-          if (id.includes('src/components') && 
-              !id.includes('Hero') && 
-              !id.includes('Navbar')) {
-            return 'components';
-          }
-          
-          // Ensure context providers are loaded early
-          if (id.includes('src/context') || id.includes('src/providers')) {
-            return 'context';
-          }
-        },
-        chunkFileNames: 'assets/js/[name]-[hash].js',
-        entryFileNames: 'assets/js/[name]-[hash].js',
-        assetFileNames: ({name}) => {
-          if (/\.(gif|jpe?g|png|svg|webp)$/.test(name ?? '')) {
-            return 'assets/images/[name]-[hash][extname]';
-          }
-          if (/\.css$/.test(name ?? '')) {
-            return 'assets/css/[name]-[hash][extname]';
-          }
-          return 'assets/[name]-[hash][extname]';
+          chunkFileNames: 'assets/js/[name]-[hash].js',
+          entryFileNames: 'assets/js/[name]-[hash].js',
+          assetFileNames: ({name}) => {
+            if (/\.(gif|jpe?g|png|svg|webp)$/.test(name ?? '')) {
+              return 'assets/images/[name]-[hash][extname]';
+            }
+            if (/\.css$/.test(name ?? '')) {
+              return 'assets/css/[name]-[hash][extname]';
+            }
+            return 'assets/[name]-[hash][extname]';
+          },
         },
       },
+      assetsInlineLimit: 4096, // 4kb
+      esbuildOptions: {
+        drop: mode === 'production' ? ['console', 'debugger'] : [],
+        legalComments: 'none',
+        treeShaking: true,
+      },
+      // Optimize for LCP
+      modulePreload: {
+        polyfill: true,
+      },
+      chunkSizeWarningLimit: 800,
     },
-    assetsInlineLimit: 4096, // 4kb
-    sourcemap: mode !== 'production',
-    minify: 'esbuild',
-    esbuildOptions: {
-      drop: mode === 'production' ? ['console', 'debugger'] : [],
-      legalComments: 'none',
-      treeShaking: true,
-    },
-    // Optimize for LCP
-    modulePreload: {
-      polyfill: true,
-    },
-    chunkSizeWarningLimit: 800,
-  },
-}));
+  };
+});
