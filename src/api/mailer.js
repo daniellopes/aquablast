@@ -1,9 +1,7 @@
 import express from "express";
 import nodemailer from "nodemailer";
 import cors from "cors";
-import dotenv from "dotenv";
-
-dotenv.config();
+import "dotenv/config";
 
 const app = express();
 const PORT = 5000;
@@ -14,6 +12,7 @@ app.use(express.json());
 const transporter = nodemailer.createTransport({
     service: "gmail", // Change if using another provider
     auth: {
+        // aqui vai precisar ser configurado um email que será usado como mediador, ou seja, aquele que vai ser responsável por enviar a mensagem do cliente para o email de contato da empresa
         user: "jvitorcavalcante18@gmail.com",
         pass: "kayr ytol glgn sqrc",
     },
@@ -25,7 +24,7 @@ app.post("/send-email", async (req, res) => {
     try {
         await transporter.sendMail({
             from,
-            to: "jvitorcavalcante18@gmail.com",
+            to: "jvitorcavalcante18@gmail.com", // aqui vai ser o email de contato da empresa
             subject,
             text,
         });

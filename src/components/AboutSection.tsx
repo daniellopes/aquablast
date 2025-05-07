@@ -92,15 +92,11 @@ const AboutSection = () => {
               Soluções Eficientes para o Mercado
             </h2>
             <p className="body-md text-gray-600 mb-6">
-              Na Aquablast, oferecemos uma solução eficiente para limpeza de peças por meio de
-              hidrojateamento, proporcionando resultados rápidos, eficazes e sustentáveis.
-              Nosso foco é eliminar sujeiras encrustadas, resíduos e oleosidade, cuidando da integridade e
-              acabamento das peças. Com um atendimento próximo e personalizado, buscamos sempre
-              garantir uma boa experiência a cada cliente.
+              Onde um acabamento fino é necessário em alumínio, ligas, aço e a maioria dos outros metais, o jateamento com água é a resposta perfeita para trazer peças e componentes de volta a uma "condição de novo". O processo é ideal para uma ampla variedade de componentes de bicicletas e carros - carcaças de motor e caixa de câmbio, cabeçotes de cilindro, blocos, carburadores, cárteres, cubos de rodas de motocicleta, plásticos, borracha, cilindros, suportes, tampas laterais, componentes aeronáuticos e outros.
             </p>
             
             <p className="body-md text-gray-600 mb-8">
-              A Aquablast é uma empresa especializada no desenvolvimento, fabricação e manutenção de máquinas de hidrojateamento para diversos setores industriais. Com uma trajetória de excelência e inovação, nossos equipamentos são reconhecidos por sua qualidade, eficiência e precisão.
+              O processo de jateamento com água/vapor é adequado para alumínio, bronze, magnésio, titânio, latão, cobre, etc. Ele limpa suavemente a superfície sem danificar as faces das juntas, etc., produz um acabamento acetinado que pode ser manuseado sem deixar marcas de dedos e atingindo suavemente a superfície, o que pode ajudar a reduzir a porosidade em peças fundidas, sendo muito fácil de manter limpo.
             </p>
             
             <h3 className="text-xl font-semibold mb-4 text-gray-800">Nossos Diferenciais</h3>

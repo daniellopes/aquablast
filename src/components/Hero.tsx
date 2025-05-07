@@ -67,7 +67,7 @@ const Hero = () => {
               willChange: 'opacity'
             }}
           >
-            Aquablast – Soluções de Hidrojateamento para Peças Perfeitas
+            Aquablast – Jateamento Aquático para Peças Perfeitas
           </h1>
           
           {/* Description - Show quickly after header */}
@@ -82,9 +82,7 @@ const Hero = () => {
               willChange: 'opacity'
             }}
           >
-            Oferecemos produtos de Hidrojateamento para Peças Encrustadas, Sujas ou Oleosas,
-            ideal para uma ampla gama de aplicações industriais. Confie na Aquablast para um
-            resultado perfeito, rápido e eficaz!
+            O jateamento com água, também conhecido como jateamento a vapor ou "wet blasting", é um processo de jateamento úmido que utiliza mídia de vidro de várias granulaturas, suspensa em um sistema de água de alta pressão. Ao contrário do jateamento com granalha, esse processo não é agressivo e é ideal para uma ampla variedade de componentes.
           </p>
           
           {/* Prominent WhatsApp CTA Button */}

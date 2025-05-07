@@ -147,11 +147,6 @@ export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
         },
       },
       assetsInlineLimit: 4096, // 4kb
-      esbuildOptions: {
-        drop: mode === 'production' ? ['console', 'debugger'] : [],
-        legalComments: 'none',
-        treeShaking: true,
-      },
       // Optimize for LCP
       modulePreload: {
         polyfill: true,
