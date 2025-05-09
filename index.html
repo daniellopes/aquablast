@@ -13,37 +13,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <!-- Ensure React createContext is available early -->
-    <script>
-      // Provide a more comprehensive React polyfill
-      window.React = window.React || {};
-      
-      // Polyfill createContext
-      if (!window.React.createContext) {
-        window.React.createContext = function() {
-          return {
-            Provider: function() {},
-            Consumer: function() {},
-            displayName: ''
-          };
-        };
-      }
-      
-      // Polyfill other commonly used React APIs
-      window.React.useState = window.React.useState || function() { return [undefined, function() {}]; };
-      window.React.useEffect = window.React.useEffect || function() {};
-      window.React.useContext = window.React.useContext || function() { return {}; };
-      window.React.useMemo = window.React.useMemo || function(fn) { return fn(); };
-      window.React.useRef = window.React.useRef || function(val) { return {current: val}; };
-      window.React.forwardRef = window.React.forwardRef || function(fn) { return fn; };
-      
-      // Create a shallow ReactDOM as well
-      window.ReactDOM = window.ReactDOM || {
-        createPortal: function() {},
-        render: function() {}
-      };
-    </script>
-    
     <!-- Script to dynamically add modulepreloads -->
     <script>
       (function() {
@@ -55,7 +24,7 @@
               .filter(Boolean);
             
             // Preload chunks in the right order - use the single vendor chunk
-            ['vendor', 'lcp'].forEach(chunkName => {
+            ['vendor-react', 'vendor', 'lcp'].forEach(chunkName => {
               const scriptSrc = scriptSrcs.find(src => src && src.includes(chunkName));
               if (scriptSrc) {
                 const preloadLink = document.createElement('link');
@@ -224,22 +193,35 @@
         // Find the vendor script
         const scripts = document.querySelectorAll('script[src]');
         let vendorScript = null;
+        let reactScript = null;
         
         scripts.forEach(script => {
           const src = script.getAttribute('src');
-          if (src && src.includes('vendor-') && !src.includes('vendor-react-ui')) {
+          if (src && src.includes('vendor-react')) {
+            reactScript = script;
+          } else if (src && src.includes('vendor-') && !src.includes('vendor-react-ui')) {
             vendorScript = script;
           }
         });
         
-        // If found, ensure it loads first
+        // If found, ensure React loads first, then vendor
+        if (reactScript) {
+          const parent = reactScript.parentNode;
+          if (parent) {
+            parent.removeChild(reactScript);
+            document.body.insertBefore(reactScript, document.body.firstChild);
+          }
+        }
+        
         if (vendorScript) {
-          // Remove it from its current position
           const parent = vendorScript.parentNode;
           if (parent) {
             parent.removeChild(vendorScript);
-            // Re-add it as the first script in the body
-            document.body.insertBefore(vendorScript, document.body.firstChild);
+            if (reactScript) {
+              document.body.insertBefore(vendorScript, reactScript.nextSibling);
+            } else {
+              document.body.insertBefore(vendorScript, document.body.firstChild);
+            }
           }
         }
       });
