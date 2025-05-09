@@ -4,10 +4,10 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
-import type { UserConfigExport } from 'vite';
+import type { UserConfig } from 'vite';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
+export default defineConfig(({ mode }: { mode: string }): UserConfig => {
   const isDocker = process.env.DOCKER_BUILD === 'true';
 
   return {
@@ -19,7 +19,7 @@ export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
       // React plugin is essential for React support in Vite
       react({
         // Use SWC for faster compilation
-        useAtYourOwnRisk_mutateSwcOptions: (options: any) => {
+        useAtYourOwnRisk_mutateSwcOptions: (options) => {
           options.jsc = options.jsc || {};
           options.jsc.transform = options.jsc.transform || {};
           options.jsc.transform.react = {
@@ -105,6 +105,11 @@ export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
       rollupOptions: {
         output: {
           manualChunks: (id) => {
+            // Create specific chunk for React to ensure it loads first
+            if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+              return 'vendor-react';
+            }
+            
             // Create specific chunk for Hero component as it contains LCP
             if (id.includes('src/components/Hero.tsx')) {
               return 'lcp';
@@ -112,9 +117,6 @@ export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
             
             // Split node_modules into smaller chunks
             if (id.includes('node_modules')) {
-              if (id.includes('react') || id.includes('react-dom')) {
-                return 'vendor-react';
-              }
               if (id.includes('@radix-ui')) {
                 return 'vendor-radix';
               }
@@ -153,5 +155,7 @@ export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
       },
       chunkSizeWarningLimit: 800,
     },
+    // Ensure public directory files are correctly served
+    publicDir: 'public',
   };
 });
