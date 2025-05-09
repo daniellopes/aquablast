@@ -13,34 +13,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <!-- Script to dynamically add modulepreloads -->
-    <script>
-      (function() {
-        // Find script tags with common chunk names and preload them
-        function preloadScripts() {
-          setTimeout(() => {
-            const scriptSrcs = Array.from(document.querySelectorAll('script[src]'))
-              .map(script => script.getAttribute('src'))
-              .filter(Boolean);
-            
-            // Preload chunks in the right order - use the single vendor chunk
-            ['vendor-react', 'vendor', 'lcp'].forEach(chunkName => {
-              const scriptSrc = scriptSrcs.find(src => src && src.includes(chunkName));
-              if (scriptSrc) {
-                const preloadLink = document.createElement('link');
-                preloadLink.rel = 'modulepreload';
-                preloadLink.href = scriptSrc;
-                document.head.appendChild(preloadLink);
-              }
-            });
-          }, 0);
-        }
-        
-        // Run immediately and also after window load when all scripts are in the DOM
-        preloadScripts();
-        window.addEventListener('load', preloadScripts);
-      })();
-    </script>
+    <!-- Preload React to ensure it's available early -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
     
     <!-- Critical CSS inlined to prevent render-blocking -->
     <style>
@@ -83,8 +58,6 @@
         display: flex; 
         flex-direction: column; 
       }
-      
-      /* Optimize for FCP by defining text color early */
       
       /* Predefine the logo space to prevent layout shifts */
       .logo-container img {
@@ -183,48 +156,23 @@
     
     <div id="root"></div>
     
-    <!-- Monitor script loading order -->
+    <!-- Script to ensure React is properly initialized -->
     <script>
-      // Keep track of loaded scripts
-      window.__loadedScripts = [];
-      
-      // Listen for all script loads
-      document.addEventListener('DOMContentLoaded', function() {
-        // Find the vendor script
-        const scripts = document.querySelectorAll('script[src]');
-        let vendorScript = null;
-        let reactScript = null;
+      // Safety check to ensure React is loaded
+      if (!window.React || !window.React.forwardRef) {
+        console.error('React not loaded properly, attempting to reload it');
         
-        scripts.forEach(script => {
-          const src = script.getAttribute('src');
-          if (src && src.includes('vendor-react')) {
-            reactScript = script;
-          } else if (src && src.includes('vendor-') && !src.includes('vendor-react-ui')) {
-            vendorScript = script;
-          }
-        });
+        // Create and load React if not present
+        const reactScript = document.createElement('script');
+        reactScript.src = 'https://unpkg.com/react@18.3.1/umd/react.production.min.js';
+        reactScript.crossOrigin = true;
+        document.head.appendChild(reactScript);
         
-        // If found, ensure React loads first, then vendor
-        if (reactScript) {
-          const parent = reactScript.parentNode;
-          if (parent) {
-            parent.removeChild(reactScript);
-            document.body.insertBefore(reactScript, document.body.firstChild);
-          }
-        }
-        
-        if (vendorScript) {
-          const parent = vendorScript.parentNode;
-          if (parent) {
-            parent.removeChild(vendorScript);
-            if (reactScript) {
-              document.body.insertBefore(vendorScript, reactScript.nextSibling);
-            } else {
-              document.body.insertBefore(vendorScript, document.body.firstChild);
-            }
-          }
-        }
-      });
+        const reactDomScript = document.createElement('script');
+        reactDomScript.src = 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js';
+        reactDomScript.crossOrigin = true;
+        document.head.appendChild(reactDomScript);
+      }
     </script>
     
     <!-- Optimizing script loading for faster LCP -->
