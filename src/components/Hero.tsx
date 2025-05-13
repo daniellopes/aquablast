@@ -161,28 +161,28 @@ const Carousel = () => {
   
   // Define image names without extensions
   const imageNames = [
-    "_DSC0151",
+    // "_DSC0151",
     "_DSC0155",
-    "_DSC0156",
-    "_DSC0160",
-    "_DSC0161",
+    // "_DSC0156",
+    // "_DSC0160",
+    // "_DSC0161",
     "_DSC0162",
-    "_DSC0165",
+    // "_DSC0165",
     "_DSC0168",
-    "_DSC0169",
+    // "_DSC0169",
     "_DSC0190",
     "_DSC0196",
-    "_DSC0197",
+    // "_DSC0197",
     "_DSC0208",
   ];
 
   const mobileImageNames = [
     "_DSC0169",
     "_DSC0177",
-    "_DSC0185",
-    "_DSC0186",
+    // "_DSC0185",
+    // "_DSC0186",
     "_DSC0190",
-    "_DSC0216",
+    // "_DSC0216",
     "_DSC0219",
   ];
 

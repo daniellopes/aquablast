@@ -72,7 +72,7 @@ const AboutSection = () => {
               </div>
               <div className="absolute -bottom-8 -right-8 bg-primary rounded-2xl p-6 shadow-xl max-w-xs hidden md:block">
                 <p className="text-white font-medium text-lg">
-                  "Mais de 15 anos de experiência em soluções de jateamento para o setor industrial"
+                  "Mais de 2 anos de experiência em soluções de jateamento para o setor industrial"
                 </p>
               </div>
               <div className="absolute -top-8 -left-8 h-24 w-24 bg-primary rounded-full z-[1]"></div>
@@ -217,7 +217,7 @@ const AboutSection = () => {
           </div>
           <div className="rounded-xl overflow-hidden shadow-lg">
             <img 
-              src="/gallery/company.jpg" 
+              src="/gallery/_DSC0155.jpg" 
               alt="Aquablast History" 
               className="w-full h-auto object-cover"
             />
