@@ -38,39 +38,39 @@ const ProductsSection = () => {
   const products = [
     {
       id: 1,
-      name: "Hidrojateadora AQ-5000",
+      name: "Hidrojateadora AB-900",
       description: "Equipamento de hidrojateamento ajustável para diversos tipos de limpeza, com controle de pressão e adaptação para diferentes abrasivos.",
       image: "/gallery/cabin.jpg",
       features: ["Controle de pressão", "Ajuste de abrasivos", "Cabine durável", "Baixo consumo"]
     },
     {
       id: 2,
-      name: "Cabine de Hidrojateamento AQ-3000",
+      name: "Cabine de Hidrojateamento AB-900",
       description: "Cabine de hidrojateamento com sistema de decantação e recuperação de abrasivos, ideal para oficinas e pequenas indústrias.",
       image: "/gallery/jato.jpg",
       features: ["Iluminação LED interna", "Sistema de decantação", "Recuperação de abrasivos", "Luvas de alta durabilidade"]
     },
-    {
-      id: 3,
-      name: "Sistema Portátil AQ-1000",
-      description: "Equipamento compacto para hidrojateamento com alta eficiência e facilidade de transporte, adaptável a diferentes ambientes de trabalho.",
-      image: "/gallery/portatil.jpg",
-      features: ["Compacto e leve", "Fácil transporte", "Controle de pressão", "Múltiplos bicos"]
-    }
+    // {
+    //   id: 3,
+    //   name: "Sistema Portátil AB-900",
+    //   description: "Equipamento compacto para hidrojateamento com alta eficiência e facilidade de transporte, adaptável a diferentes ambientes de trabalho.",
+    //   image: "/gallery/portatil.jpg",
+    //   features: ["Compacto e leve", "Fácil transporte", "Controle de pressão", "Múltiplos bicos"]
+    // }
   ];
 
   const productBenefits = [
     "Limpeza eficiente de peças com sujeiras encrustadas, resíduos e oleosidade",
     "Preservação da integridade e acabamento das peças",
     "Resultados rápidos, eficazes e sustentáveis",
-    "Processo úmido que reduz a poeira e resíduos no ambiente",
+    // "Processo úmido que reduz a poeira e resíduos no ambiente",
     "Solução completa com equipamentos de qualidade"
   ];
 
   const idealFor = [
     "Peças industriais",
     "Componentes automotivos",
-    "Equipamentos pesados",
+    // "Equipamentos pesados",
     "Superfícies delicadas"
   ];
 
@@ -139,7 +139,7 @@ const ProductsSection = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="flex justify-around gap-6 flex-col md:flex-row">
           {products.map((product, index) => (
             <div
               key={product.id}

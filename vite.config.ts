@@ -4,10 +4,10 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
-import type { UserConfigExport } from 'vite';
+import type { UserConfig } from 'vite';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
+export default defineConfig(({ mode }: { mode: string }): UserConfig => {
   const isDocker = process.env.DOCKER_BUILD === 'true';
 
   return {
@@ -19,7 +19,7 @@ export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
       // React plugin is essential for React support in Vite
       react({
         // Use SWC for faster compilation
-        useAtYourOwnRisk_mutateSwcOptions: (options: any) => {
+        useAtYourOwnRisk_mutateSwcOptions: (options) => {
           options.jsc = options.jsc || {};
           options.jsc.transform = options.jsc.transform || {};
           options.jsc.transform.react = {
@@ -104,34 +104,17 @@ export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
       minify: 'esbuild',
       rollupOptions: {
         output: {
-          manualChunks: (id) => {
-            // Create specific chunk for Hero component as it contains LCP
-            if (id.includes('src/components/Hero.tsx')) {
-              return 'lcp';
-            }
-            
-            // Split node_modules into smaller chunks
-            if (id.includes('node_modules')) {
-              if (id.includes('react') || id.includes('react-dom')) {
-                return 'vendor-react';
-              }
-              if (id.includes('@radix-ui')) {
-                return 'vendor-radix';
-              }
-              return 'vendor';
-            }
-            
-            // Create a chunk for non-LCP components that can be loaded later
-            if (id.includes('src/components') && 
-                !id.includes('Hero') && 
-                !id.includes('Navbar')) {
-              return 'components';
-            }
-            
-            // Ensure context providers are loaded early
-            if (id.includes('src/context') || id.includes('src/providers')) {
-              return 'context';
-            }
+          manualChunks: {
+            'vendor-react': ['react', 'react-dom'],
+            'vendor-ui': ['@radix-ui/react-accordion', '@radix-ui/react-alert-dialog', '@radix-ui/react-aspect-ratio', 
+                          '@radix-ui/react-avatar', '@radix-ui/react-checkbox', '@radix-ui/react-collapsible',
+                          '@radix-ui/react-context-menu', '@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu',
+                          '@radix-ui/react-hover-card', '@radix-ui/react-label', '@radix-ui/react-menubar',
+                          '@radix-ui/react-navigation-menu', '@radix-ui/react-popover', '@radix-ui/react-progress',
+                          '@radix-ui/react-radio-group', '@radix-ui/react-scroll-area', '@radix-ui/react-select',
+                          '@radix-ui/react-separator', '@radix-ui/react-slider', '@radix-ui/react-slot',
+                          '@radix-ui/react-switch', '@radix-ui/react-tabs', '@radix-ui/react-toast',
+                          '@radix-ui/react-toggle', '@radix-ui/react-toggle-group', '@radix-ui/react-tooltip'],
           },
           chunkFileNames: 'assets/js/[name]-[hash].js',
           entryFileNames: 'assets/js/[name]-[hash].js',
@@ -152,6 +135,12 @@ export default defineConfig(({ mode }: { mode: string }): UserConfigExport => {
         polyfill: true,
       },
       chunkSizeWarningLimit: 800,
+    },
+    // Ensure public directory files are correctly served
+    publicDir: 'public',
+    // Ensure consistent handling of external dependencies
+    optimizeDeps: {
+      include: ['react', 'react-dom'],
     },
   };
 });

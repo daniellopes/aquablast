@@ -9,69 +9,13 @@
     <meta property="og:image" content="/og-image.png" />
     
     <!-- Critical resources for LCP -->
-    <link rel="preload" as="image" href="/aquablast-.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="/logos/aquablast-logo.png" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <!-- Ensure React createContext is available early -->
-    <script>
-      // Provide a more comprehensive React polyfill
-      window.React = window.React || {};
-      
-      // Polyfill createContext
-      if (!window.React.createContext) {
-        window.React.createContext = function() {
-          return {
-            Provider: function() {},
-            Consumer: function() {},
-            displayName: ''
-          };
-        };
-      }
-      
-      // Polyfill other commonly used React APIs
-      window.React.useState = window.React.useState || function() { return [undefined, function() {}]; };
-      window.React.useEffect = window.React.useEffect || function() {};
-      window.React.useContext = window.React.useContext || function() { return {}; };
-      window.React.useMemo = window.React.useMemo || function(fn) { return fn(); };
-      window.React.useRef = window.React.useRef || function(val) { return {current: val}; };
-      window.React.forwardRef = window.React.forwardRef || function(fn) { return fn; };
-      
-      // Create a shallow ReactDOM as well
-      window.ReactDOM = window.ReactDOM || {
-        createPortal: function() {},
-        render: function() {}
-      };
-    </script>
-    
-    <!-- Script to dynamically add modulepreloads -->
-    <script>
-      (function() {
-        // Find script tags with common chunk names and preload them
-        function preloadScripts() {
-          setTimeout(() => {
-            const scriptSrcs = Array.from(document.querySelectorAll('script[src]'))
-              .map(script => script.getAttribute('src'))
-              .filter(Boolean);
-            
-            // Preload chunks in the right order - use the single vendor chunk
-            ['vendor', 'lcp'].forEach(chunkName => {
-              const scriptSrc = scriptSrcs.find(src => src && src.includes(chunkName));
-              if (scriptSrc) {
-                const preloadLink = document.createElement('link');
-                preloadLink.rel = 'modulepreload';
-                preloadLink.href = scriptSrc;
-                document.head.appendChild(preloadLink);
-              }
-            });
-          }, 0);
-        }
-        
-        // Run immediately and also after window load when all scripts are in the DOM
-        preloadScripts();
-        window.addEventListener('load', preloadScripts);
-      })();
-    </script>
+    <!-- Preload React to ensure it's available early -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
     
     <!-- Critical CSS inlined to prevent render-blocking -->
     <style>
@@ -114,8 +58,6 @@
         display: flex; 
         flex-direction: column; 
       }
-      
-      /* Optimize for FCP by defining text color early */
       
       /* Predefine the logo space to prevent layout shifts */
       .logo-container img {
@@ -204,7 +146,7 @@
     <div id="splash-screen">
       <div id="splash-logo">
         <!-- Logo placeholder, will be immediately visible -->
-        <img src="./public/logos/aquablast-logo.png" alt="Aquablast" width="220" height="88" style="object-fit: contain;" />
+        <img src="/logos/aquablast-logo.png" alt="Aquablast" width="220" height="88" style="object-fit: contain;" />
       </div>
       <div id="splash-text">Soluções de Hidrojateamento para Peças Perfeitas</div>
       <div class="loading-indicator">
@@ -214,35 +156,23 @@
     
     <div id="root"></div>
     
-    <!-- Monitor script loading order -->
+    <!-- Script to ensure React is properly initialized -->
     <script>
-      // Keep track of loaded scripts
-      window.__loadedScripts = [];
-      
-      // Listen for all script loads
-      document.addEventListener('DOMContentLoaded', function() {
-        // Find the vendor script
-        const scripts = document.querySelectorAll('script[src]');
-        let vendorScript = null;
+      // Safety check to ensure React is loaded
+      if (!window.React || !window.React.forwardRef) {
+        console.error('React not loaded properly, attempting to reload it');
         
-        scripts.forEach(script => {
-          const src = script.getAttribute('src');
-          if (src && src.includes('vendor-') && !src.includes('vendor-react-ui')) {
-            vendorScript = script;
-          }
-        });
+        // Create and load React if not present
+        const reactScript = document.createElement('script');
+        reactScript.src = 'https://unpkg.com/react@18.3.1/umd/react.production.min.js';
+        reactScript.crossOrigin = true;
+        document.head.appendChild(reactScript);
         
-        // If found, ensure it loads first
-        if (vendorScript) {
-          // Remove it from its current position
-          const parent = vendorScript.parentNode;
-          if (parent) {
-            parent.removeChild(vendorScript);
-            // Re-add it as the first script in the body
-            document.body.insertBefore(vendorScript, document.body.firstChild);
-          }
-        }
-      });
+        const reactDomScript = document.createElement('script');
+        reactDomScript.src = 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js';
+        reactDomScript.crossOrigin = true;
+        document.head.appendChild(reactDomScript);
+      }
     </script>
     
     <!-- Optimizing script loading for faster LCP -->
@@ -313,5 +243,33 @@
         }
       }
     </script>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1134270998467756');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1134270998467756&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TNNHLNF6');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNNHLNF6"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
   </body>
 </html>
