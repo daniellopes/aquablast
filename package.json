@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite & node src/api/mailer.js",
     "build": "NODE_OPTIONS=--max-old-space-size=3072 vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",

@@ -22,7 +22,7 @@ const ContactSection = () => {
       body: JSON.stringify({
         from: email,
         subject: `Mensagem de ${nome},`,
-        text: `${mensagem}\n\n telefone: ${telefone} `,
+        text: `${mensagem}\n\ntelefone: ${telefone} \nemail: ${email}`,
       }),
     })
       .then((res) => res.json())
